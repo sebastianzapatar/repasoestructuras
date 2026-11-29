@@ -136,7 +136,14 @@
     td, th { padding: 2px 4px; vertical-align: top; text-align: left; border-bottom: 1px solid #edf1f6; }
     tr:last-child td { border-bottom: 0; }
     th { font-size: 7.4pt; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line); }
-    td:first-child { white-space: nowrap; }
+    table { table-layout: fixed; }
+    td:first-child, th:first-child { width: 56%; }
+    table.t-short td:first-child, table.t-short th:first-child { width: 34%; }
+    table.t-mid td:first-child, table.t-mid th:first-child { width: 44%; }
+    table.t-4 code { white-space: nowrap; font-size: 6.9pt; }
+    td code { font-size: 7.2pt; }
+    table.t-4 td:first-child, table.t-4 th:first-child { width: auto; }
+    table.t-err td:first-child { width: 36%; }
     td code, p code, li code {
         font-size: 7.6pt;
         background: var(--code-bg);
@@ -235,15 +242,15 @@
         </section>
 
         <section class="card">
-            <h2><span class="num">1</span>Anatomía de <code>docker run</code></h2>
+            <h2><span class="num">1</span>Anatomía de <code>docker container run</code></h2>
             <div class="anatomy">
-                <span class="a-cmd"><b>docker run</b><small>crea y arranca</small></span>
+                <span class="a-cmd"><b>docker container run</b><small>crea y arranca</small></span>
                 <span class="a-flag"><b>-d</b><small>2º plano</small></span>
                 <span class="a-flag"><b>--name web</b><small>nombre</small></span>
                 <span class="a-val"><b>-p 8080:80</b><small>tu PC : contenedor</small></span>
                 <span class="a-img"><b>nginx</b><small>imagen</small></span>
             </div>
-            <table>
+            <table class="t-short">
                 <tr><th>Opción</th><th>Qué hace</th></tr>
                 <tr><td><code>-d</code></td><td>Segundo plano (<em>detached</em>).</td></tr>
                 <tr><td><code>-it</code></td><td>Interactivo: entras al contenedor.</td></tr>
@@ -259,6 +266,22 @@
                 <tr><td><code>imagen cmd</code></td><td>Cambia el comando por defecto.</td></tr>
             </table>
         </section>
+
+        <section class="card">
+            <h2><span class="num">4</span>Imágenes</h2>
+            <table>
+                <tr><th>Comando</th><th>Qué hace</th></tr>
+                <tr><td><code>docker image pull nginx:alpine</code></td><td>Descarga.</td></tr>
+                <tr><td><code>docker image ls</code></td><td>Lista las locales.</td></tr>
+                <tr><td><code>docker image build -t app:1.0 .</code></td><td>Construye (Dockerfile).</td></tr>
+                <tr><td><code>docker image tag app:1.0 yo/app:1.0</code></td><td>Otra etiqueta.</td></tr>
+                <tr><td><code>docker login</code></td><td>Entra a Docker Hub.</td></tr>
+                <tr><td><code>docker image push yo/app:1.0</code></td><td>Sube la imagen.</td></tr>
+                <tr><td><code>docker image history app:1.0</code></td><td>Ver sus capas.</td></tr>
+                <tr><td><code>docker image rm app:1.0</code></td><td>Borra la imagen.</td></tr>
+                <tr><td><code>docker image prune</code></td><td>Borra las sin usar.</td></tr>
+            </table>
+        </section>
     </div>
 
     <div class="col">
@@ -266,52 +289,38 @@
             <h2><span class="num">2</span>Ciclo de vida del contenedor</h2>
             <table>
                 <tr><th>Comando</th><th>Qué hace</th></tr>
-                <tr><td><code>docker ps</code></td><td>Contenedores activos.</td></tr>
-                <tr><td><code>docker ps -a</code></td><td>Todos, también los detenidos.</td></tr>
-                <tr><td><code>docker stop web</code></td><td>Detiene con calma (SIGTERM).</td></tr>
-                <tr><td><code>docker kill web</code></td><td>Detiene ya (SIGKILL).</td></tr>
-                <tr><td><code>docker start web</code></td><td>Arranca uno detenido.</td></tr>
-                <tr><td><code>docker restart web</code></td><td>Stop + start.</td></tr>
-                <tr><td><code>docker rename a b</code></td><td>Cambia el nombre.</td></tr>
-                <tr><td><code>docker rm web</code></td><td>Borra (debe estar detenido).</td></tr>
-                <tr><td><code>docker rm -f web</code></td><td>Lo para y lo borra.</td></tr>
+                <tr><td><code>docker container ls</code></td><td>Contenedores activos.</td></tr>
+                <tr><td><code>docker container ls -a</code></td><td>Todos, también los detenidos.</td></tr>
+                <tr><td><code>docker container stop web</code></td><td>Detiene con calma (SIGTERM).</td></tr>
+                <tr><td><code>docker container kill web</code></td><td>Detiene ya (SIGKILL).</td></tr>
+                <tr><td><code>docker container start web</code></td><td>Arranca uno detenido.</td></tr>
+                <tr><td><code>docker container restart web</code></td><td>Stop + start.</td></tr>
+                <tr><td><code>docker container rename a b</code></td><td>Cambia el nombre.</td></tr>
+                <tr><td><code>docker container rm web</code></td><td>Borra (debe estar detenido).</td></tr>
+                <tr><td><code>docker container rm -f web</code></td><td>Lo para y lo borra.</td></tr>
                 <tr><td><code>docker container prune</code></td><td>Borra todos los detenidos.</td></tr>
             </table>
-            <p class="note">Basta con el inicio del ID: <code>docker rm 3f1c</code>.</p>
+            <p class="note">Basta con el inicio del ID: <code>docker container rm 3f1c</code>.</p>
         </section>
 
         <section class="card">
             <h2><span class="num">3</span>Inspeccionar y depurar</h2>
             <table>
                 <tr><th>Comando</th><th>Qué hace</th></tr>
-                <tr><td><code>docker logs web</code></td><td>Muestra los logs.</td></tr>
-                <tr><td><code>docker logs -f web</code></td><td>Los sigue en vivo.</td></tr>
-                <tr><td><code>docker logs --tail 10 -f web</code></td><td>Últimas 10 y sigue.</td></tr>
-                <tr><td><code>docker exec -it web bash</code></td><td>Terminal dentro (o <code>sh</code>).</td></tr>
-                <tr><td><code>docker exec web ls /app</code></td><td>Un comando dentro.</td></tr>
-                <tr><td><code>docker inspect web</code></td><td>Detalle en JSON.</td></tr>
-                <tr><td class="wrap" colspan="2"><code>docker inspect --format '{{.State.Pid}}' web</code> → un solo dato.</td></tr>
-                <tr><td><code>docker stats</code></td><td>CPU y memoria en vivo.</td></tr>
-                <tr><td><code>docker top web</code></td><td>Procesos del contenedor.</td></tr>
-                <tr><td><code>docker cp web:/ruta ./</code></td><td>Copia archivos.</td></tr>
+                <tr><td><code>docker container logs web</code></td><td>Muestra los logs.</td></tr>
+                <tr><td><code>docker container logs -f web</code></td><td>Los sigue en vivo.</td></tr>
+                <tr><td><code>docker container logs --tail 10 -f web</code></td><td>Últimas 10 y sigue.</td></tr>
+                <tr><td><code>docker container exec -it web bash</code></td><td>Terminal dentro (o <code>sh</code>).</td></tr>
+                <tr><td><code>docker container exec web ls /app</code></td><td>Un comando dentro.</td></tr>
+                <tr><td><code>docker container inspect web</code></td><td>Detalle en JSON.</td></tr>
+                <tr><td class="wrap" colspan="2" style="width:auto"><code>docker container inspect --format '{{.State.Pid}}' web</code> → un solo dato.</td></tr>
+                <tr><td><code>docker container stats</code></td><td>CPU y memoria en vivo.</td></tr>
+                <tr><td><code>docker container top web</code></td><td>Procesos del contenedor.</td></tr>
+                <tr><td><code>docker container cp web:/ruta ./</code></td><td>Copia archivos.</td></tr>
             </table>
         </section>
 
-        <section class="card">
-            <h2><span class="num">4</span>Imágenes</h2>
-            <table>
-                <tr><th>Comando</th><th>Qué hace</th></tr>
-                <tr><td><code>docker pull nginx:alpine</code></td><td>Descarga.</td></tr>
-                <tr><td><code>docker images</code></td><td>Lista las locales.</td></tr>
-                <tr><td><code>docker build -t app:1.0 .</code></td><td>Construye (Dockerfile).</td></tr>
-                <tr><td><code>docker tag app:1.0 yo/app:1.0</code></td><td>Otra etiqueta.</td></tr>
-                <tr><td><code>docker login</code></td><td>Entra a Docker Hub.</td></tr>
-                <tr><td><code>docker push yo/app:1.0</code></td><td>Sube la imagen.</td></tr>
-                <tr><td><code>docker history app:1.0</code></td><td>Ver sus capas.</td></tr>
-                <tr><td><code>docker rmi app:1.0</code></td><td>Borra la imagen.</td></tr>
-                <tr><td><code>docker image prune</code></td><td>Borra las sin usar.</td></tr>
-            </table>
-        </section>
+        
     </div>
 </div>
 
@@ -345,7 +354,7 @@
                 <tr><th>Comando</th><th>Qué hace</th></tr>
                 <tr><td><code>docker network ls</code></td><td>Lista las redes.</td></tr>
                 <tr><td><code>docker network create mired</code></td><td>Crea una red.</td></tr>
-                <tr><td><code>docker run --network mired ...</code></td><td>Arranca un contenedor en la red.</td></tr>
+                <tr><td><code>docker container run --network mired ...</code></td><td>Arranca un contenedor en la red.</td></tr>
                 <tr><td><code>docker network connect mired db</code></td><td>Une uno que ya existe.</td></tr>
                 <tr><td><code>docker network disconnect mired db</code></td><td>Lo saca de la red.</td></tr>
                 <tr><td><code>docker network inspect mired</code></td><td>Qué contenedores tiene.</td></tr>
@@ -360,7 +369,7 @@
                 <tr><td><code>docker system df</code></td><td>Cuánto ocupa Docker.</td></tr>
                 <tr><td><code>docker system prune</code></td><td>Borra detenidos, redes e imágenes huérfanas.</td></tr>
                 <tr><td><code>docker system prune -a --volumes</code></td><td><b>¡Todo lo que no esté en uso, datos incluidos!</b></td></tr>
-                <tr><td><code>docker rm -f $(docker ps -aq)</code></td><td>Borra todos los contenedores.</td></tr>
+                <tr><td colspan="2"><code>docker container rm -f $(docker container ls -aq)</code> → borra todos los contenedores.</td></tr>
             </table>
         </section>
     </div>
@@ -383,8 +392,8 @@
                 <tr><td><code>docker compose down</code></td><td>Borra contenedores y red.</td></tr>
                 <tr><td><code>docker compose down -v</code></td><td><b>…y los volúmenes (pierdes datos).</b></td></tr>
             </table>
-            <h3>De <code>docker run</code> a YAML</h3>
-            <table>
+            <h3>De <code>docker container run</code> a YAML</h3>
+            <table class="t-4">
                 <tr><td><code>--name</code></td><td><code>container_name:</code></td><td><code>-p</code></td><td><code>ports:</code></td></tr>
                 <tr><td><code>-e</code></td><td><code>environment:</code></td><td><code>-v</code></td><td><code>volumes:</code></td></tr>
                 <tr><td><code>--network</code></td><td>automática</td><td><code>--restart</code></td><td><code>restart:</code></td></tr>
@@ -394,8 +403,8 @@
 
         <section class="card card--tip">
             <h2><span class="num">9</span>Errores frecuentes</h2>
-            <table>
-                <tr><td class="wrap"><b>El contenedor se apaga apenas arranca</b></td><td class="wrap">Su proceso terminó. Usa <code>-it</code> o un comando que no termine; revisa <code>docker logs</code>.</td></tr>
+            <table class="t-err">
+                <tr><td class="wrap"><b>El contenedor se apaga apenas arranca</b></td><td class="wrap">Su proceso terminó. Usa <code>-it</code> o un comando que no termine; revisa <code>docker container logs</code>.</td></tr>
                 <tr><td class="wrap"><b><code>port is already allocated</code></b></td><td class="wrap">Ese puerto de tu PC está ocupado: usa otro, <code>-p 8081:80</code>.</td></tr>
                 <tr><td class="wrap"><b>No conecta a <code>localhost</code></b></td><td class="wrap">Misma red + nombre del contenedor/servicio.</td></tr>
                 <tr><td class="wrap"><b>Perdí los datos de la BD</b></td><td class="wrap">Faltaba <code>-v nombre:/ruta/datos</code>.</td></tr>
@@ -413,7 +422,7 @@
     <div class="col">
         <section class="card">
             <h2><span class="num">10</span>Instrucciones del Dockerfile</h2>
-            <table>
+            <table class="t-mid">
                 <tr><th>Instrucción</th><th>Para qué</th></tr>
                 <tr><td><code>FROM imagen:tag</code></td><td>Imagen base (siempre la primera).</td></tr>
                 <tr><td><code>WORKDIR /app</code></td><td>Carpeta de trabajo.</td></tr>
@@ -441,8 +450,8 @@
 <span class="c"># Ejecuto (al arrancar)</span>
 <span class="k">CMD</span> [<span class="s">"java"</span>, <span class="s">"Hola"</span>]</pre>
 <pre><span class="c"># Construir y ejecutar</span>
-docker build -t hola-java:1.0 .
-docker run --rm -e NOMBRE=EIA hola-java:1.0</pre>
+docker image build -t hola-java:1.0 .
+docker container run --rm -e NOMBRE=EIA hola-java:1.0</pre>
         </section>
 
         <section class="card">
@@ -471,11 +480,11 @@ docker run --rm -e NOMBRE=EIA hola-java:1.0</pre>
             <span class="file-tag">docker-compose.yml</span>
 <pre><span class="v">services</span>:
   <span class="v">web</span>:
-    <span class="v">build</span>: .                  <span class="c"># usa el Dockerfile</span>
+    <span class="v">build</span>: .  <span class="c"># usa el Dockerfile</span>
     <span class="v">ports</span>:
       - <span class="s">"3000:3000"</span>
     <span class="v">environment</span>:
-      <span class="v">DB_HOST</span>: db              <span class="c"># nombre del servicio</span>
+      <span class="v">DB_HOST</span>: db  <span class="c"># nombre del servicio</span>
       <span class="v">DB_PASSWORD</span>: <span class="s">${DB_PASSWORD}</span>
     <span class="v">depends_on</span>:
       - db
@@ -488,7 +497,7 @@ docker run --rm -e NOMBRE=EIA hola-java:1.0</pre>
       <span class="v">MARIADB_ROOT_PASSWORD</span>: <span class="s">${DB_PASSWORD}</span>
       <span class="v">MARIADB_DATABASE</span>: world-db
     <span class="v">volumes</span>:
-      - db-data:/var/lib/mysql    <span class="c"># volumen</span>
+      - db-data:/var/lib/mysql             <span class="c"># volumen</span>
       - ./sql:/docker-entrypoint-initdb.d  <span class="c"># bind</span>
 
   <span class="v">phpmyadmin</span>:
@@ -521,6 +530,8 @@ docker run --rm -e NOMBRE=EIA hola-java:1.0</pre>
                 <li>Agrega <code>.env</code> a <code>.gitignore</code>: nunca subas claves reales.</li>
             </ul>
         </section>
+
+        
     </div>
 </div>
 
@@ -530,27 +541,28 @@ docker run --rm -e NOMBRE=EIA hola-java:1.0</pre>
     <div class="col">
         <section class="card">
             <h2><span class="num">15</span>Servidor web nginx</h2>
-<pre>docker run -d --name proxy -p 8080:80 nginx
+<pre>docker container run -d --name proxy -p 8080:80 nginx
 <span class="c"># Abre http://localhost:8080</span>
-docker logs -f proxy
-docker rm -f proxy</pre>
+docker container logs -f proxy
+docker container rm -f proxy</pre>
         </section>
 
         <section class="card">
             <h2><span class="num">16</span>Ubuntu: entrar y mantenerlo vivo</h2>
 <pre><span class="c"># Entrar a una terminal (exit para salir)</span>
-docker run -it --rm ubuntu
+docker container run -it --rm ubuntu
 
 <span class="c"># Dejarlo corriendo y conectarse después</span>
-docker run -d --name alwaysup ubuntu tail -f /dev/null
-docker exec -it alwaysup bash</pre>
+docker container run -d --name alwaysup \
+  ubuntu tail -f /dev/null
+docker container exec -it alwaysup bash</pre>
         </section>
 
         <section class="card">
             <h2><span class="num">17</span>MariaDB con volumen y red</h2>
 <pre>docker network create world-app
 
-docker run -d --name world-db -p 3306:3306 \
+docker container run -d --name world-db -p 3306:3306 \
   -e MARIADB_USER=example-user \
   -e MARIADB_PASSWORD=user-password \
   -e MARIADB_ROOT_PASSWORD=root-secret-password \
@@ -560,15 +572,29 @@ docker run -d --name world-db -p 3306:3306 \
   mariadb:jammy
 
 <span class="c"># Cliente SQL dentro del contenedor</span>
-docker exec -it world-db \
+docker container exec -it world-db \
   mariadb -u example-user -p world-db
 
 <span class="c"># phpMyAdmin en localhost:8080</span>
 <span class="c"># (servidor: world-db)</span>
-docker run -d --name phpmyadmin -p 8080:80 \
+docker container run -d --name phpmyadmin -p 8080:80 \
   -e PMA_ARBITRARY=1 --network world-app \
   phpmyadmin:5.0.2-apache</pre>
             <p class="note">El <code>\</code> parte el comando en Bash/Git Bash. En PowerShell usa <code>`</code>; en CMD usa <code>^</code>.</p>
+        </section>
+
+        <section class="card card--tip">
+            <h2><span class="num">★</span>Sintaxis moderna y alias antiguos</h2>
+            <p>Esta chuleta usa <code>docker &lt;objeto&gt; &lt;acción&gt;</code>. Los comandos cortos siguen funcionando:</p>
+            <table class="t-4">
+                <tr><th>Moderno</th><th>Alias</th><th>Moderno</th><th>Alias</th></tr>
+                <tr><td><code>container run</code></td><td><code>run</code></td><td><code>image ls</code></td><td><code>images</code></td></tr>
+                <tr><td><code>container ls</code></td><td><code>ps</code></td><td><code>image build</code></td><td><code>build</code></td></tr>
+                <tr><td><code>container rm</code></td><td><code>rm</code></td><td><code>image rm</code></td><td><code>rmi</code></td></tr>
+                <tr><td><code>container exec</code></td><td><code>exec</code></td><td><code>image pull</code></td><td><code>pull</code></td></tr>
+                <tr><td><code>container logs</code></td><td><code>logs</code></td><td><code>image push</code></td><td><code>push</code></td></tr>
+            </table>
+            <p class="note">Ayuda: <code>docker container --help</code>, <code>docker image --help</code>.</p>
         </section>
     </div>
 
@@ -604,8 +630,9 @@ docker run -d --name phpmyadmin -p 8080:80 \
 <span class="k">COPY</span> index.html docker.html /usr/share/nginx/html/
 <span class="k">COPY</span> img/ /usr/share/nginx/html/img/
 <span class="k">EXPOSE</span> 80</pre>
-<pre>docker build -t repaso-web .
-docker run -d --name repaso -p 8080:80 repaso-web</pre>
+<pre>docker image build -t repaso-web .
+docker container run -d --name repaso \
+  -p 8080:80 repaso-web</pre>
         </section>
 
         <section class="card card--tip">

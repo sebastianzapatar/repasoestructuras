@@ -42,7 +42,7 @@ Versión interactiva de la clase *"Docker"* de Lenguajes y Compiladores, con el 
 * **Linux en Docker**: `ubuntu` con `-it`, mantenerlo vivo con `tail -f /dev/null`, `exec`, `stop` y `kill`.
 * **Puertos y logs**: nginx con `-p 8080:80`, explicado con diagrama y anatomía del comando.
 * **Datos y redes**: MariaDB, volúmenes (bind mount, volume, tmpfs), phpMyAdmin y networks.
-* **Laboratorio interactivo**: arma un `docker run` y la página explica cada bandera y avisa de errores comunes.
+* **Laboratorio interactivo**: arma un `docker container run` y la página explica cada bandera y avisa de errores comunes.
 * **Docker Compose**: de comandos a YAML, PostgreSQL + pgAdmin, y una app con MongoDB y `.env`.
 * **Dockerfile**: instrucciones, ejemplo en Java, imagen propia de nginx para servir esta presentación, capas y caché.
 * **Retos de diagnóstico** y una chuleta final de comandos.
