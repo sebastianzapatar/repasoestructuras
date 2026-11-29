@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Chuleta de Docker - Lenguajes y Compiladores - Universidad EIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+    /* Fuente de la chuleta: se imprime a PDF con Chrome (ver README) */
+    @page {
+        size: letter;
+        margin: 11mm 11mm 13mm;
+        @bottom-left {
+            content: "Chuleta de Docker · Lenguajes y Compiladores · Universidad EIA";
+            font-family: 'Poppins', sans-serif;
+            font-size: 7pt;
+            color: #64748b;
+        }
+        @bottom-right {
+            content: counter(page) " / " counter(pages);
+            font-family: 'Poppins', sans-serif;
+            font-size: 7pt;
+            color: #64748b;
+        }
+    }
+    :root {
+        --ink: #0f172a;
+        --muted: #475569;
+        --line: #d7dee8;
+        --teal: #0e8fa6;
+        --accent: #00a896;
+        --coral: #e0604b;
+        --docker: #6172ff;
+        --code-bg: #f4f6fb;
+        --dark: #0d1117;
+        --dark2: #1e1b4b;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body {
+        margin: 0;
+        font-family: 'Poppins', -apple-system, 'Segoe UI', sans-serif;
+        font-size: 8.1pt;
+        line-height: 1.34;
+        color: var(--ink);
+    }
+    code, pre, .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+    /* Encabezado */
+    .hero {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 18px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%);
+        color: #f4f7fb;
+        margin-bottom: 10px;
+    }
+    .hero__logo-eia { height: 46px; width: auto; display: block; }
+    .hero__title { flex: 1; display: flex; align-items: center; gap: 12px; }
+    .hero__mark { height: 30px; width: auto; }
+    .hero h1 {
+        margin: 0;
+        font-size: 19pt;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+        color: #21b8d2;
+    }
+    .hero p { margin: 2px 0 0; font-size: 8pt; color: #b8c4e0; }
+    .hero p strong { color: #f47a66; font-weight: 600; }
+
+    .page-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11.5pt;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        color: var(--dark2);
+        margin: 0 0 8px;
+        padding-bottom: 4px;
+        border-bottom: 2px solid var(--docker);
+    }
+    .page-title img { height: 14px; }
+    .page-break { break-before: page; }
+
+    /* Rejillas */
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; align-items: start; }
+    .grid--3 { grid-template-columns: 1fr 1fr 1fr; }
+    .col { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+    .span-2 { grid-column: span 2; }
+
+    .card {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px 10px 9px;
+        break-inside: avoid;
+        background: #fff;
+    }
+    .card h2 {
+        margin: 0 0 5px;
+        font-size: 9.6pt;
+        font-weight: 700;
+        color: var(--teal);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .card h2 .num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 17px;
+        height: 17px;
+        padding: 0 4px;
+        border-radius: 5px;
+        background: var(--docker);
+        color: #fff;
+        font-size: 7.6pt;
+        font-family: 'JetBrains Mono', monospace;
+    }
+    .card h3 { margin: 6px 0 3px; font-size: 8.4pt; color: var(--ink); }
+    .card p { margin: 0 0 4px; }
+    .card--warm { border-color: #f3c3b8; background: #fff8f6; }
+    .card--warm h2 { color: var(--coral); }
+    .card--tip { border-color: #b9e8e0; background: #f3fcfa; }
+    .card--tip h2 { color: var(--accent); }
+
+    /* Tablas de comandos */
+    table { width: 100%; border-collapse: collapse; }
+    td, th { padding: 2px 4px; vertical-align: top; text-align: left; border-bottom: 1px solid #edf1f6; }
+    tr:last-child td { border-bottom: 0; }
+    th { font-size: 7.4pt; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line); }
+    td:first-child { white-space: nowrap; }
+    td code, p code, li code {
+        font-size: 7.6pt;
+        background: var(--code-bg);
+        border: 1px solid #e3e8f1;
+        border-radius: 4px;
+        padding: 0 3px;
+        color: #1b2a6b;
+    }
+    td.wrap { white-space: normal; }
+
+    /* Bloques de código */
+    pre {
+        margin: 4px 0 0;
+        padding: 7px 9px;
+        background: #111827;
+        color: #e5e7eb;
+        border-radius: 6px;
+        font-size: 7.3pt;
+        line-height: 1.42;
+        white-space: pre;
+        overflow: hidden;
+    }
+    pre .c { color: #8b95a7; }
+    pre .k { color: #ff7ab2; }
+    pre .s { color: #a5e844; }
+    pre .v { color: #7dd3fc; }
+    .file-tag {
+        display: inline-block;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 7.2pt;
+        font-weight: 600;
+        color: #fff;
+        background: var(--teal);
+        border-radius: 4px 4px 0 0;
+        padding: 1px 7px;
+        margin-top: 4px;
+    }
+    .file-tag + pre { margin-top: 0; border-top-left-radius: 0; }
+
+    ul.tight { margin: 2px 0 0; padding-left: 14px; }
+    ul.tight li { margin: 1px 0; }
+
+    /* Anatomía */
+    .anatomy { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: flex-start; margin: 3px 0 2px; }
+    .anatomy span { display: inline-flex; flex-direction: column; align-items: center; }
+    .anatomy b {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 8pt;
+        font-weight: 600;
+        padding: 1px 6px;
+        border-radius: 5px;
+        border: 1.3px solid currentColor;
+    }
+    .anatomy small { font-size: 6.6pt; color: var(--muted); margin-top: 1px; text-align: center; max-width: 9em; line-height: 1.2; }
+    .a-cmd { color: var(--ink); }
+    .a-flag { color: #c26a00; }
+    .a-val { color: #00877a; }
+    .a-img { color: var(--coral); }
+
+    .glossary { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 12px; }
+    .glossary div { padding: 2px 0; border-bottom: 1px dashed #e5e9f0; }
+    .glossary b { color: var(--teal); }
+
+    .note { font-size: 7.4pt; color: var(--muted); margin-top: 3px; }
+</style>
+</head>
+<body>
+
+<!-- ============================ PÁGINA 1 ============================ -->
+<header class="hero">
+    <div class="hero__title">
+        <img class="hero__mark" src="../img/docker-logo.svg" alt="Logo de Docker">
+        <div>
+            <h1>Chuleta de Docker</h1>
+            <p>Comandos y archivos esenciales · <strong>Lenguajes y Compiladores</strong></p>
+        </div>
+    </div>
+    <img class="hero__logo-eia" src="../img/logo-eia-blanco.png" alt="Universidad EIA">
+</header>
+
+<div class="grid">
+    <div class="col">
+        <section class="card">
+            <h2><span class="num">0</span>Conceptos clave</h2>
+            <div class="glossary">
+                <div><b>Imagen:</b> plantilla de solo lectura (≈ clase).</div>
+                <div><b>Contenedor:</b> instancia en ejecución (≈ objeto).</div>
+                <div><b>Registro:</b> Docker Hub; de ahí salen las imágenes.</div>
+                <div><b>Volumen:</b> datos que sobreviven a <code>rm</code>.</div>
+                <div><b>Red:</b> los contenedores se hablan por nombre.</div>
+                <div><b>Dockerfile:</b> receta para construir una imagen.</div>
+                <div><b>Compose:</b> toda la app en un YAML.</div>
+                <div><b>Etiqueta:</b> versión, ej. <code>mariadb:jammy</code>.</div>
+            </div>
+            <p class="note"><b>Regla de oro:</b> un contenedor vive mientras viva su proceso principal.</p>
+        </section>
+
+        <section class="card">
+            <h2><span class="num">1</span>Anatomía de <code>docker run</code></h2>
+            <div class="anatomy">
+                <span class="a-cmd"><b>docker run</b><small>crea y arranca</small></span>
+                <span class="a-flag"><b>-d</b><small>2º plano</small></span>
+                <span class="a-flag"><b>--name web</b><small>nombre</small></span>
+                <span class="a-val"><b>-p 8080:80</b><small>tu PC : contenedor</small></span>
+                <span class="a-img"><b>nginx</b><small>imagen</small></span>
+            </div>
+            <table>
+                <tr><th>Opción</th><th>Qué hace</th></tr>
+                <tr><td><code>-d</code></td><td>Segundo plano (<em>detached</em>).</td></tr>
+                <tr><td><code>-it</code></td><td>Interactivo: entras al contenedor.</td></tr>
+                <tr><td><code>--name x</code></td><td>Nombre propio (si no, uno al azar).</td></tr>
+                <tr><td><code>-p 8080:80</code></td><td>Puerto <b>afuera : adentro</b>.</td></tr>
+                <tr><td><code>-e CLAVE=valor</code></td><td>Variable de entorno (también <code>--env</code>).</td></tr>
+                <tr><td><code>--env-file .env</code></td><td>Carga variables desde un archivo.</td></tr>
+                <tr><td><code>-v datos:/ruta</code></td><td>Volumen con nombre.</td></tr>
+                <tr><td><code>-v ./dir:/ruta</code></td><td><em>Bind mount</em>: carpeta de tu PC.</td></tr>
+                <tr><td><code>--network red</code></td><td>Lo une a una red creada antes.</td></tr>
+                <tr><td><code>--rm</code></td><td>Lo borra automáticamente al terminar.</td></tr>
+                <tr><td><code>--restart always</code></td><td>Lo reinicia si se cae.</td></tr>
+                <tr><td><code>imagen cmd</code></td><td>Cambia el comando por defecto.</td></tr>
+            </table>
+        </section>
+    </div>
+
+    <div class="col">
+        <section class="card">
+            <h2><span class="num">2</span>Ciclo de vida del contenedor</h2>
+            <table>
+                <tr><th>Comando</th><th>Qué hace</th></tr>
+                <tr><td><code>docker ps</code></td><td>Contenedores activos.</td></tr>
+                <tr><td><code>docker ps -a</code></td><td>Todos, también los detenidos.</td></tr>
+                <tr><td><code>docker stop web</code></td><td>Detiene con calma (SIGTERM).</td></tr>
+                <tr><td><code>docker kill web</code></td><td>Detiene ya (SIGKILL).</td></tr>
+                <tr><td><code>docker start web</code></td><td>Arranca uno detenido.</td></tr>
+                <tr><td><code>docker restart web</code></td><td>Stop + start.</td></tr>
+                <tr><td><code>docker rename a b</code></td><td>Cambia el nombre.</td></tr>
+                <tr><td><code>docker rm web</code></td><td>Borra (debe estar detenido).</td></tr>
+                <tr><td><code>docker rm -f web</code></td><td>Lo para y lo borra.</td></tr>
+                <tr><td><code>docker container prune</code></td><td>Borra todos los detenidos.</td></tr>
+            </table>
+            <p class="note">Basta con el inicio del ID: <code>docker rm 3f1c</code>.</p>
+        </section>
+
+        <section class="card">
+            <h2><span class="num">3</span>Inspeccionar y depurar</h2>
+            <table>
+                <tr><th>Comando</th><th>Qué hace</th></tr>
+                <tr><td><code>docker logs web</code></td><td>Muestra los logs.</td></tr>
+                <tr><td><code>docker logs -f web</code></td><td>Los sigue en vivo.</td></tr>
+                <tr><td><code>docker logs --tail 10 -f web</code></td><td>Últimas 10 y sigue.</td></tr>
+                <tr><td><code>docker exec -it web bash</code></td><td>Terminal dentro (o <code>sh</code>).</td></tr>
+                <tr><td><code>docker exec web ls /app</code></td><td>Un comando dentro.</td></tr>
+                <tr><td><code>docker inspect web</code></td><td>Detalle en JSON.</td></tr>
+                <tr><td class="wrap" colspan="2"><code>docker inspect --format '{{.State.Pid}}' web</code> → un solo dato.</td></tr>
+                <tr><td><code>docker stats</code></td><td>CPU y memoria en vivo.</td></tr>
+                <tr><td><code>docker top web</code></td><td>Procesos del contenedor.</td></tr>
+                <tr><td><code>docker cp web:/ruta ./</code></td><td>Copia archivos.</td></tr>
+            </table>
+        </section>
+
+        <section class="card">
+            <h2><span class="num">4</span>Imágenes</h2>
+            <table>
+                <tr><th>Comando</th><th>Qué hace</th></tr>
+                <tr><td><code>docker pull nginx:alpine</code></td><td>Descarga.</td></tr>
+                <tr><td><code>docker images</code></td><td>Lista las locales.</td></tr>
+                <tr><td><code>docker build -t app:1.0 .</code></td><td>Construye (Dockerfile).</td></tr>
+                <tr><td><code>docker tag app:1.0 yo/app:1.0</code></td><td>Otra etiqueta.</td></tr>
+                <tr><td><code>docker login</code></td><td>Entra a Docker Hub.</td></tr>
+                <tr><td><code>docker push yo/app:1.0</code></td><td>Sube la imagen.</td></tr>
+                <tr><td><code>docker history app:1.0</code></td><td>Ver sus capas.</td></tr>
+                <tr><td><code>docker rmi app:1.0</code></td><td>Borra la imagen.</td></tr>
+                <tr><td><code>docker image prune</code></td><td>Borra las sin usar.</td></tr>
+            </table>
+        </section>
+    </div>
+</div>
+
+<!-- ============================ PÁGINA 2 ============================ -->
+<h2 class="page-title page-break"><img src="../img/docker-logo.svg" alt="">Datos, redes, Compose y limpieza</h2>
+<div class="grid">
+    <div class="col">
+        <section class="card">
+            <h2><span class="num">5</span>Volúmenes (datos persistentes)</h2>
+            <table>
+                <tr><th>Comando</th><th>Qué hace</th></tr>
+                <tr><td><code>docker volume ls</code></td><td>Lista los volúmenes.</td></tr>
+                <tr><td><code>docker volume create datos</code></td><td>Crea uno.</td></tr>
+                <tr><td><code>docker volume inspect datos</code></td><td>Dónde y cómo está.</td></tr>
+                <tr><td><code>docker volume rm datos</code></td><td>Lo borra (si nadie lo usa).</td></tr>
+                <tr><td><code>docker volume prune</code></td><td>Borra los que no se usan.</td></tr>
+            </table>
+            <h3>Tres formas de montar</h3>
+            <ul class="tight">
+                <li><b>Volume:</b> <code>-v datos:/var/lib/mysql</code> → lo administra Docker (recomendado para BD).</li>
+                <li><b>Bind mount:</b> <code>-v ./src:/app</code> → una carpeta de tu PC (ideal para desarrollar).</li>
+                <li><b>tmpfs:</b> <code>--tmpfs /tmp</code> → en RAM, se pierde al apagar.</li>
+                <li>Equivalente largo: <code>--mount src=datos,dst=/data/db</code>.</li>
+            </ul>
+            <p class="note">La ruta del contenedor siempre es <b>absoluta</b> (empieza con <code>/</code>).</p>
+        </section>
+
+        <section class="card">
+            <h2><span class="num">6</span>Redes</h2>
+            <table>
+                <tr><th>Comando</th><th>Qué hace</th></tr>
+                <tr><td><code>docker network ls</code></td><td>Lista las redes.</td></tr>
+                <tr><td><code>docker network create mired</code></td><td>Crea una red.</td></tr>
+                <tr><td><code>docker run --network mired ...</code></td><td>Arranca un contenedor en la red.</td></tr>
+                <tr><td><code>docker network connect mired db</code></td><td>Une uno que ya existe.</td></tr>
+                <tr><td><code>docker network disconnect mired db</code></td><td>Lo saca de la red.</td></tr>
+                <tr><td><code>docker network inspect mired</code></td><td>Qué contenedores tiene.</td></tr>
+                <tr><td><code>docker network rm mired</code></td><td>Borra la red.</td></tr>
+            </table>
+            <p class="note">Dentro de una red, el <b>nombre del contenedor</b> es su dirección: <code>db:3306</code>. Y <code>localhost</code> es el propio contenedor, no tu PC.</p>
+        </section>
+
+        <section class="card card--warm">
+            <h2><span class="num">7</span>Limpieza y espacio en disco</h2>
+            <table>
+                <tr><td><code>docker system df</code></td><td>Cuánto ocupa Docker.</td></tr>
+                <tr><td><code>docker system prune</code></td><td>Borra detenidos, redes e imágenes huérfanas.</td></tr>
+                <tr><td><code>docker system prune -a --volumes</code></td><td><b>¡Todo lo que no esté en uso, datos incluidos!</b></td></tr>
+                <tr><td><code>docker rm -f $(docker ps -aq)</code></td><td>Borra todos los contenedores.</td></tr>
+            </table>
+        </section>
+    </div>
+
+    <div class="col">
+        <section class="card">
+            <h2><span class="num">8</span>Docker Compose</h2>
+            <p>Se ejecuta en la carpeta del <code>docker-compose.yml</code> (o <code>compose.yaml</code>).</p>
+            <table>
+                <tr><th>Comando</th><th>Qué hace</th></tr>
+                <tr><td><code>docker compose up -d</code></td><td>Crea red, volúmenes y contenedores.</td></tr>
+                <tr><td><code>docker compose up -d --build</code></td><td>Reconstruye las imágenes con <code>build:</code>.</td></tr>
+                <tr><td><code>docker compose ps</code></td><td>Estado de los servicios.</td></tr>
+                <tr><td><code>docker compose logs -f db</code></td><td>Logs de un servicio en vivo.</td></tr>
+                <tr><td><code>docker compose exec db sh</code></td><td>Terminal dentro de un servicio.</td></tr>
+                <tr><td><code>docker compose stop</code> · <code>start</code></td><td>Detiene / arranca sin borrar.</td></tr>
+                <tr><td><code>docker compose restart web</code></td><td>Reinicia un servicio.</td></tr>
+                <tr><td><code>docker compose pull</code></td><td>Descarga versiones nuevas de las imágenes.</td></tr>
+                <tr><td><code>docker compose config</code></td><td>Muestra el YAML final (con <code>${VAR}</code> resueltas).</td></tr>
+                <tr><td><code>docker compose down</code></td><td>Borra contenedores y red.</td></tr>
+                <tr><td><code>docker compose down -v</code></td><td><b>…y los volúmenes (pierdes datos).</b></td></tr>
+            </table>
+            <h3>De <code>docker run</code> a YAML</h3>
+            <table>
+                <tr><td><code>--name</code></td><td><code>container_name:</code></td><td><code>-p</code></td><td><code>ports:</code></td></tr>
+                <tr><td><code>-e</code></td><td><code>environment:</code></td><td><code>-v</code></td><td><code>volumes:</code></td></tr>
+                <tr><td><code>--network</code></td><td>automática</td><td><code>--restart</code></td><td><code>restart:</code></td></tr>
+                <tr><td>imagen</td><td><code>image:</code></td><td>Dockerfile</td><td><code>build: .</code></td></tr>
+            </table>
+        </section>
+
+        <section class="card card--tip">
+            <h2><span class="num">9</span>Errores frecuentes</h2>
+            <table>
+                <tr><td class="wrap"><b>El contenedor se apaga apenas arranca</b></td><td class="wrap">Su proceso terminó. Usa <code>-it</code> o un comando que no termine; revisa <code>docker logs</code>.</td></tr>
+                <tr><td class="wrap"><b><code>port is already allocated</code></b></td><td class="wrap">Ese puerto de tu PC está ocupado: usa otro, <code>-p 8081:80</code>.</td></tr>
+                <tr><td class="wrap"><b>No conecta a <code>localhost</code></b></td><td class="wrap">Misma red + nombre del contenedor/servicio.</td></tr>
+                <tr><td class="wrap"><b>Perdí los datos de la BD</b></td><td class="wrap">Faltaba <code>-v nombre:/ruta/datos</code>.</td></tr>
+                <tr><td class="wrap"><b>Mis cambios no aparecen</b></td><td class="wrap">Reconstruye: <code>build</code> o <code>up -d --build</code>.</td></tr>
+                <tr><td class="wrap"><b><code>Cannot connect to the Docker daemon</code></b></td><td class="wrap">Abre Docker Desktop. En Linux: <code>sudo usermod -aG docker $USER</code> y vuelve a iniciar sesión.</td></tr>
+                <tr><td class="wrap"><b>MariaDB/MySQL se cae</b></td><td class="wrap">Falta <code>MARIADB_ROOT_PASSWORD</code>.</td></tr>
+            </table>
+        </section>
+    </div>
+</div>
+
+<!-- ============================ PÁGINA 3 ============================ -->
+<h2 class="page-title page-break"><img src="../img/docker-logo.svg" alt="">Archivos: Dockerfile, .dockerignore, compose y .env</h2>
+<div class="grid">
+    <div class="col">
+        <section class="card">
+            <h2><span class="num">10</span>Instrucciones del Dockerfile</h2>
+            <table>
+                <tr><th>Instrucción</th><th>Para qué</th></tr>
+                <tr><td><code>FROM imagen:tag</code></td><td>Imagen base (siempre la primera).</td></tr>
+                <tr><td><code>WORKDIR /app</code></td><td>Carpeta de trabajo.</td></tr>
+                <tr><td><code>COPY origen destino</code></td><td>Copia archivos de tu PC.</td></tr>
+                <tr><td><code>RUN comando</code></td><td>Se ejecuta <b>al construir</b>.</td></tr>
+                <tr><td><code>ENV CLAVE=valor</code></td><td>Variable de entorno.</td></tr>
+                <tr><td><code>ARG VERSION=1</code></td><td>Variable solo de construcción.</td></tr>
+                <tr><td><code>EXPOSE 8080</code></td><td>Documenta el puerto (igual usa <code>-p</code>).</td></tr>
+                <tr><td><code>USER app</code></td><td>Usuario sin privilegios.</td></tr>
+                <tr><td><code>CMD ["java","App"]</code></td><td>Se ejecuta <b>al arrancar</b>; se puede reemplazar.</td></tr>
+                <tr><td><code>ENTRYPOINT [...]</code></td><td>Programa fijo; <code>CMD</code> pasa a ser sus argumentos.</td></tr>
+            </table>
+            <p class="note">Comentarios siempre en su propia línea. Cada instrucción es una <b>capa</b> en caché: pon arriba lo que cambia poco.</p>
+        </section>
+
+        <section class="card">
+            <h2><span class="num">11</span>Dockerfile: programa en Java</h2>
+            <span class="file-tag">Dockerfile</span>
+<pre><span class="c"># Imagen base con Java 21</span>
+<span class="k">FROM</span> eclipse-temurin:21-jdk
+<span class="k">WORKDIR</span> /app
+<span class="c"># Copio y compilo (al construir)</span>
+<span class="k">COPY</span> Hola.java .
+<span class="k">RUN</span> javac Hola.java
+<span class="c"># Ejecuto (al arrancar)</span>
+<span class="k">CMD</span> [<span class="s">"java"</span>, <span class="s">"Hola"</span>]</pre>
+<pre><span class="c"># Construir y ejecutar</span>
+docker build -t hola-java:1.0 .
+docker run --rm -e NOMBRE=EIA hola-java:1.0</pre>
+        </section>
+
+        <section class="card">
+            <h2><span class="num">12</span>Dockerfile: Node.js (con caché)</h2>
+            <span class="file-tag">Dockerfile</span>
+<pre><span class="k">FROM</span> node:20-alpine
+<span class="k">WORKDIR</span> /app
+<span class="c"># 1. Dependencias (cambian poco)</span>
+<span class="k">COPY</span> package*.json ./
+<span class="k">RUN</span> npm install
+<span class="c"># 2. Código (cambia siempre)</span>
+<span class="k">COPY</span> . .
+<span class="k">EXPOSE</span> 3000
+<span class="k">CMD</span> [<span class="s">"npm"</span>, <span class="s">"start"</span>]</pre>
+            <span class="file-tag">.dockerignore</span>
+<pre>node_modules
+.git
+.env
+*.log</pre>
+        </section>
+    </div>
+
+    <div class="col">
+        <section class="card">
+            <h2><span class="num">13</span>docker-compose.yml: app + MariaDB + phpMyAdmin</h2>
+            <span class="file-tag">docker-compose.yml</span>
+<pre><span class="v">services</span>:
+  <span class="v">web</span>:
+    <span class="v">build</span>: .                  <span class="c"># usa el Dockerfile</span>
+    <span class="v">ports</span>:
+      - <span class="s">"3000:3000"</span>
+    <span class="v">environment</span>:
+      <span class="v">DB_HOST</span>: db              <span class="c"># nombre del servicio</span>
+      <span class="v">DB_PASSWORD</span>: <span class="s">${DB_PASSWORD}</span>
+    <span class="v">depends_on</span>:
+      - db
+    <span class="v">restart</span>: always
+
+  <span class="v">db</span>:
+    <span class="v">image</span>: mariadb:jammy
+    <span class="v">container_name</span>: world-db
+    <span class="v">environment</span>:
+      <span class="v">MARIADB_ROOT_PASSWORD</span>: <span class="s">${DB_PASSWORD}</span>
+      <span class="v">MARIADB_DATABASE</span>: world-db
+    <span class="v">volumes</span>:
+      - db-data:/var/lib/mysql    <span class="c"># volumen</span>
+      - ./sql:/docker-entrypoint-initdb.d  <span class="c"># bind</span>
+
+  <span class="v">phpmyadmin</span>:
+    <span class="v">image</span>: phpmyadmin:5.0.2-apache
+    <span class="v">depends_on</span>:
+      - db
+    <span class="v">ports</span>:
+      - <span class="s">"8080:80"</span>
+    <span class="v">environment</span>:
+      <span class="v">PMA_HOST</span>: db
+
+<span class="v">volumes</span>:
+  <span class="v">db-data</span>:</pre>
+            <ul class="tight">
+                <li>Compose crea <b>una red automática</b>: <code>web</code> llega a la BD como <code>db</code>.</li>
+                <li>Los <code>.sql</code> de <code>./sql</code> se ejecutan la primera vez que se crea la BD.</li>
+                <li><code>version:</code> ya no es necesario en el archivo.</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2><span class="num">14</span>.env: variables para Compose</h2>
+            <span class="file-tag">.env (misma carpeta que el YAML)</span>
+<pre><span class="v">DB_PASSWORD</span>=root-secret-password
+<span class="v">MONGO_USERNAME</span>=strider
+<span class="v">MONGO_DB_NAME</span>=pokemonDB</pre>
+            <ul class="tight">
+                <li>Compose reemplaza cada <code>${VAR}</code> del YAML con su valor.</li>
+                <li>Comprueba el resultado con <code>docker compose config</code>.</li>
+                <li>Agrega <code>.env</code> a <code>.gitignore</code>: nunca subas claves reales.</li>
+            </ul>
+        </section>
+    </div>
+</div>
+
+<!-- ============================ PÁGINA 4 ============================ -->
+<h2 class="page-title page-break"><img src="../img/docker-logo.svg" alt="">Recetas listas para copiar</h2>
+<div class="grid">
+    <div class="col">
+        <section class="card">
+            <h2><span class="num">15</span>Servidor web nginx</h2>
+<pre>docker run -d --name proxy -p 8080:80 nginx
+<span class="c"># Abre http://localhost:8080</span>
+docker logs -f proxy
+docker rm -f proxy</pre>
+        </section>
+
+        <section class="card">
+            <h2><span class="num">16</span>Ubuntu: entrar y mantenerlo vivo</h2>
+<pre><span class="c"># Entrar a una terminal (exit para salir)</span>
+docker run -it --rm ubuntu
+
+<span class="c"># Dejarlo corriendo y conectarse después</span>
+docker run -d --name alwaysup ubuntu tail -f /dev/null
+docker exec -it alwaysup bash</pre>
+        </section>
+
+        <section class="card">
+            <h2><span class="num">17</span>MariaDB con volumen y red</h2>
+<pre>docker network create world-app
+
+docker run -d --name world-db -p 3306:3306 \
+  -e MARIADB_USER=example-user \
+  -e MARIADB_PASSWORD=user-password \
+  -e MARIADB_ROOT_PASSWORD=root-secret-password \
+  -e MARIADB_DATABASE=world-db \
+  -v mariadb-data:/var/lib/mysql \
+  --network world-app \
+  mariadb:jammy
+
+<span class="c"># Cliente SQL dentro del contenedor</span>
+docker exec -it world-db \
+  mariadb -u example-user -p world-db
+
+<span class="c"># phpMyAdmin en localhost:8080</span>
+<span class="c"># (servidor: world-db)</span>
+docker run -d --name phpmyadmin -p 8080:80 \
+  -e PMA_ARBITRARY=1 --network world-app \
+  phpmyadmin:5.0.2-apache</pre>
+            <p class="note">El <code>\</code> parte el comando en Bash/Git Bash. En PowerShell usa <code>`</code>; en CMD usa <code>^</code>.</p>
+        </section>
+    </div>
+
+    <div class="col">
+        <section class="card">
+            <h2><span class="num">18</span>PostgreSQL + pgAdmin (Compose)</h2>
+            <span class="file-tag">docker-compose.yml</span>
+<pre><span class="v">services</span>:
+  <span class="v">db</span>:
+    <span class="v">image</span>: postgres:15.1
+    <span class="v">container_name</span>: postgres_database
+    <span class="v">environment</span>:
+      - <span class="v">POSTGRES_PASSWORD</span>=123456
+    <span class="v">volumes</span>:
+      - ./postgres:/var/lib/postgresql/data
+
+  <span class="v">pgAdmin</span>:
+    <span class="v">image</span>: dpage/pgadmin4:6.17
+    <span class="v">depends_on</span>:
+      - db
+    <span class="v">ports</span>:
+      - <span class="s">"8080:80"</span>
+    <span class="v">environment</span>:
+      - <span class="v">PGADMIN_DEFAULT_EMAIL</span>=admin@ejemplo.com
+      - <span class="v">PGADMIN_DEFAULT_PASSWORD</span>=123456</pre>
+            <p class="note">En pgAdmin registra el servidor con host <code>db</code>, usuario <code>postgres</code>.</p>
+        </section>
+
+        <section class="card">
+            <h2><span class="num">19</span>Publicar archivos estáticos con nginx</h2>
+            <span class="file-tag">Dockerfile</span>
+<pre><span class="k">FROM</span> nginx:alpine
+<span class="k">COPY</span> index.html docker.html /usr/share/nginx/html/
+<span class="k">COPY</span> img/ /usr/share/nginx/html/img/
+<span class="k">EXPOSE</span> 80</pre>
+<pre>docker build -t repaso-web .
+docker run -d --name repaso -p 8080:80 repaso-web</pre>
+        </section>
+
+        <section class="card card--tip">
+            <h2><span class="num">20</span>Flujo de trabajo típico</h2>
+            <ul class="tight">
+                <li><b>1.</b> Escribe el <code>Dockerfile</code> y el <code>.dockerignore</code>.</li>
+                <li><b>2.</b> Describe la app en <code>docker-compose.yml</code> y las claves en <code>.env</code>.</li>
+                <li><b>3.</b> <code>docker compose up -d --build</code></li>
+                <li><b>4.</b> Revisa con <code>docker compose ps</code> y <code>logs -f</code>.</li>
+                <li><b>5.</b> Al terminar: <code>docker compose down</code> (sin <code>-v</code> para conservar datos).</li>
+            </ul>
+            <p class="note">Presentación completa e interactiva: <b>docker.html</b> en el repositorio del curso.</p>
+        </section>
+    </div>
+</div>
+
+</body>
+</html>

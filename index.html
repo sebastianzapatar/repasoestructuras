@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <title>Repaso de Estructuras de Datos - STEAM School</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="icon" type="image/png" href="img/logo-eia-blanco.png">
     <!-- Typography: Poppins + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -859,13 +860,45 @@
                 transition: none;
             }
         }
+        /* Logo Universidad EIA */
+        .reveal img.cover-logo {
+            display: block;
+            width: 230px;
+            max-width: 60%;
+            height: auto;
+            margin: 0 auto var(--space-6);
+            border: 0;
+            box-shadow: none;
+            background: none;
+        }
+        .corner-logo {
+            position: fixed;
+            top: calc(14px + env(safe-area-inset-top));
+            left: calc(18px + env(safe-area-inset-left));
+            width: 92px;
+            height: auto;
+            z-index: 30;
+            opacity: 0.85;
+            pointer-events: none;
+            transition: opacity 0.25s ease-out;
+        }
+        body.hide-corner-logo .corner-logo { opacity: 0; }
+        @media (max-width: 768px) {
+            .corner-logo { display: none; }
+            .reveal img.cover-logo { width: 170px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .corner-logo { transition: none; }
+        }
     </style>
 </head>
 <body>
     <div class="reveal">
+        <img class="corner-logo" src="img/logo-eia-blanco.png" alt="" aria-hidden="true">
         <div class="slides">
             <!-- Portada -->
-            <section class="slide-cover">
+            <section class="slide-cover" data-hide-corner-logo>
+                <img class="cover-logo" src="img/logo-eia-blanco.png" alt="Universidad EIA — Ser, Saber y Servir">
                 <h1>Estructuras de Datos</h1>
                 <h2 class="cover-subtitle">Sesión de Repaso</h2>
                 <nav class="resource-links" aria-label="Presentaciones complementarias">
@@ -877,6 +910,12 @@
                     </a>
                     <a class="resource-link" href="https://sebastianzapatar.github.io/grafos/" target="_blank" rel="noopener noreferrer">
                         <span>Grafos</span>
+                        <svg class="resource-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 17L17 7M9 7h8v8"/>
+                        </svg>
+                    </a>
+                    <a class="resource-link" href="docker.html">
+                        <span>Docker</span>
                         <svg class="resource-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M7 17L17 7M9 7h8v8"/>
                         </svg>
@@ -1572,7 +1611,8 @@ int fibonacci(int n) {
                 </section>
             </section>
             
-            <section class="slide-cover">
+            <section class="slide-cover" data-hide-corner-logo>
+                <img class="cover-logo" src="img/logo-eia-blanco.png" alt="Universidad EIA — Ser, Saber y Servir">
                 <h1 class="accent">¡A Programar!</h1>
                 <p>¿Tienen alguna pregunta?</p>
                 <nav class="resource-links" aria-label="Siguientes presentaciones">
@@ -1584,6 +1624,12 @@ int fibonacci(int n) {
                     </a>
                     <a class="resource-link" href="https://sebastianzapatar.github.io/grafos/" target="_blank" rel="noopener noreferrer">
                         <span>Grafos</span>
+                        <svg class="resource-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 17L17 7M9 7h8v8"/>
+                        </svg>
+                    </a>
+                    <a class="resource-link" href="docker.html">
+                        <span>Docker</span>
                         <svg class="resource-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M7 17L17 7M9 7h8v8"/>
                         </svg>
@@ -2199,8 +2245,15 @@ int fibonacci(int n) {
                     hash: true,
                     plugins: typeof RevealHighlight !== 'undefined' ? [ RevealHighlight ] : []
                 });
-                Reveal.on('slidechanged', function () {
+                const syncCornerLogo = function (slide) {
+                    document.body.classList.toggle('hide-corner-logo', !!(slide && slide.hasAttribute('data-hide-corner-logo')));
+                };
+                Reveal.on('ready', function (e) {
+                    syncCornerLogo(e.currentSlide);
+                });
+                Reveal.on('slidechanged', function (e) {
                     cancelTraversal(true);
+                    syncCornerLogo(e.currentSlide);
                 });
                 const syncRevealViewport = function (e) {
                     Reveal.configure({
@@ -2218,6 +2271,7 @@ int fibonacci(int n) {
                 }
             } else {
                 document.body.classList.add('reveal-offline');
+                document.body.classList.add('hide-corner-logo');
             }
 
             renderBoth();

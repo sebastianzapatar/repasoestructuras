@@ -33,6 +33,34 @@ Al abrir el archivo `index.html` en cualquier navegador web, te encontrarás con
 
 ---
 
+## 🐳 Presentación de Docker (`docker.html`)
+
+Versión interactiva de la clase *"Docker"* de Lenguajes y Compiladores, con el mismo estilo que `index.html`, el logo de la Universidad EIA (`img/logo-eia-blanco.png`) y el logo actual de Docker (`img/docker-logo.svg`, tomado de docker.com). Se abre desde el botón **Docker** de la portada de `index.html`.
+
+* **Contenedores**: qué son, imagen vs. contenedor (clase vs. objeto) y diagrama de máquinas virtuales vs. contenedores.
+* **Primer contenedor**: instalación (Docker Desktop + WSL 2), `hello-world`, comandos básicos y ciclo de vida.
+* **Linux en Docker**: `ubuntu` con `-it`, mantenerlo vivo con `tail -f /dev/null`, `exec`, `stop` y `kill`.
+* **Puertos y logs**: nginx con `-p 8080:80`, explicado con diagrama y anatomía del comando.
+* **Datos y redes**: MariaDB, volúmenes (bind mount, volume, tmpfs), phpMyAdmin y networks.
+* **Laboratorio interactivo**: arma un `docker run` y la página explica cada bandera y avisa de errores comunes.
+* **Docker Compose**: de comandos a YAML, PostgreSQL + pgAdmin, y una app con MongoDB y `.env`.
+* **Dockerfile**: instrucciones, ejemplo en Java, imagen propia de nginx para servir esta presentación, capas y caché.
+* **Retos de diagnóstico** y una chuleta final de comandos.
+
+Cada bloque de código tiene un botón **Copiar** para ejecutarlo directamente en la terminal.
+
+### 📄 Chuleta en PDF (`chuleta/chuleta-docker.pdf`)
+
+Resumen imprimible de 4 páginas con los principales comandos (contenedores, imágenes, volúmenes, redes, Compose, limpieza), los archivos (`Dockerfile`, `.dockerignore`, `docker-compose.yml`, `.env`), errores frecuentes y recetas listas para copiar. Se genera desde `chuleta/chuleta-docker.html`:
+
+```bash
+cd chuleta
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer \
+  --virtual-time-budget=8000 --print-to-pdf="$PWD/chuleta-docker.pdf" "file://$PWD/chuleta-docker.html"
+```
+
+---
+
 ## 💻 Código Fuente Java (`/presentacion_estructuras`)
 
 Todo el código está diseñado usando **Genéricos de Java (`<T>`)** para mostrar buenas prácticas de programación orientada a objetos y estructuras tipadas.
@@ -59,7 +87,7 @@ Todo el código está diseñado usando **Genéricos de Java (`<T>`)** para mostr
 
 ## ⚙️ ¿Cómo usarlo?
 
-1. **Presentación**: Simplemente haz doble clic en `index.html` para abrirlo en Chrome, Firefox o Edge. Utiliza las flechas de tu teclado para navegar (hay diapositivas horizontales y verticales).
+1. **Presentación**: Simplemente haz doble clic en `index.html` (o `docker.html`) para abrirlo en Chrome, Firefox o Edge. Utiliza las flechas de tu teclado para navegar (hay diapositivas horizontales y verticales).
 2. **Ejecutar Java**: Puedes compilar y ejecutar cualquier archivo desde la terminal.
    ```bash
    cd presentacion_estructuras
