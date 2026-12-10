@@ -61,6 +61,31 @@ cd chuleta
 
 ---
 
+## 🦭 Presentación de Podman (`podman.html`)
+
+Versión de la clase de contenedores usando **Podman**, con la misma estructura, estilo y diagramas que `docker.html` y el logo oficial del proyecto (`img/podman-mark.svg`, recortado del logo del repositorio de Podman). Se abre desde el botón **Podman** de la portada de `index.html`.
+
+* **Contenedores y Podman**: qué es, arquitectura sin daemon (Docker vs. Podman) y modo *rootless* (user namespaces).
+* **Primer contenedor**: Podman Desktop, `podman machine` (Windows/macOS), `quay.io/podman/hello`, nombres completos de imagen y equivalencias Docker → Podman.
+* **Linux, puertos y logs**: los mismos ejercicios de `docker.html` (Ubuntu, nginx con `-p 8080:80`), con las diferencias de rootless (puertos ≥ 1024, `kill` sin `sudo`).
+* **Datos y redes**: MariaDB, volúmenes (`:Z` con SELinux), phpMyAdmin y networks con DNS.
+* **Laboratorio interactivo**: arma un `podman container run` (incluye `--pod`) y la página explica cada bandera y avisa de errores comunes.
+* **Pods y Kubernetes**: `podman pod`, MariaDB + phpMyAdmin compartiendo `localhost`, `podman kube generate/play/down`.
+* **Compose y servicios**: `podman compose` con los mismos `docker-compose.yml` y Quadlet (systemd).
+* **Containerfile**, **retos de diagnóstico** y una tabla de **¿qué opción uso?** (run, red, pod, compose, kube, Quadlet, Podman Desktop).
+
+### 📄 Chuleta en PDF (`chuleta/chuleta-podman.pdf`)
+
+Resumen imprimible de 5 páginas: comandos (contenedores, imágenes, volúmenes, redes, pods, `podman machine`, limpieza), Compose, Kubernetes, Quadlet, archivos (`Containerfile`, `.containerignore`, `docker-compose.yml`, `.env`), errores frecuentes y recetas. Se genera desde `chuleta/chuleta-podman.html`:
+
+```bash
+cd chuleta
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer \
+  --virtual-time-budget=8000 --print-to-pdf="$PWD/chuleta-podman.pdf" "file://$PWD/chuleta-podman.html"
+```
+
+---
+
 ## 💻 Código Fuente Java (`/presentacion_estructuras`)
 
 Todo el código está diseñado usando **Genéricos de Java (`<T>`)** para mostrar buenas prácticas de programación orientada a objetos y estructuras tipadas.
@@ -87,7 +112,7 @@ Todo el código está diseñado usando **Genéricos de Java (`<T>`)** para mostr
 
 ## ⚙️ ¿Cómo usarlo?
 
-1. **Presentación**: Simplemente haz doble clic en `index.html` (o `docker.html`) para abrirlo en Chrome, Firefox o Edge. Utiliza las flechas de tu teclado para navegar (hay diapositivas horizontales y verticales).
+1. **Presentación**: Simplemente haz doble clic en `index.html` (o `docker.html` / `podman.html`) para abrirlo en Chrome, Firefox o Edge. Utiliza las flechas de tu teclado para navegar (hay diapositivas horizontales y verticales).
 2. **Ejecutar Java**: Puedes compilar y ejecutar cualquier archivo desde la terminal.
    ```bash
    cd presentacion_estructuras

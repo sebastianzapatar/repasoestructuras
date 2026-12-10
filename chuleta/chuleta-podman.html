@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Chuleta de Podman - Lenguajes y Compiladores - Universidad EIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+    /* Fuente de la chuleta: se imprime a PDF con Chrome (ver README) */
+    @page {
+        size: letter;
+        margin: 11mm 11mm 13mm;
+        @bottom-left {
+            content: "Chuleta de Podman · Lenguajes y Compiladores · Universidad EIA";
+            font-family: 'Poppins', sans-serif;
+            font-size: 7pt;
+            color: #64748b;
+        }
+        @bottom-right {
+            content: counter(page) " / " counter(pages);
+            font-family: 'Poppins', sans-serif;
+            font-size: 7pt;
+            color: #64748b;
+        }
+    }
+    :root {
+        --ink: #0f172a;
+        --muted: #475569;
+        --line: #d7dee8;
+        --teal: #0e8fa6;
+        --accent: #00a896;
+        --coral: #e0604b;
+        --brand: #892ca0;
+        --code-bg: #f4f6fb;
+        --dark: #0d1117;
+        --dark2: #1e1b4b;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body {
+        margin: 0;
+        font-family: 'Poppins', -apple-system, 'Segoe UI', sans-serif;
+        font-size: 8.1pt;
+        line-height: 1.34;
+        color: var(--ink);
+    }
+    code, pre, .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+    /* Encabezado */
+    .hero {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 18px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%);
+        color: #f4f7fb;
+        margin-bottom: 10px;
+    }
+    .hero__logo-eia { height: 46px; width: auto; display: block; }
+    .hero__title { flex: 1; display: flex; align-items: center; gap: 12px; }
+    .hero__mark { height: 40px; width: auto; }
+    .hero h1 {
+        margin: 0;
+        font-size: 19pt;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+        color: #21b8d2;
+    }
+    .hero p { margin: 2px 0 0; font-size: 8pt; color: #b8c4e0; }
+    .hero p strong { color: #f47a66; font-weight: 600; }
+
+    .page-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11.5pt;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        color: var(--dark2);
+        margin: 0 0 8px;
+        padding-bottom: 4px;
+        border-bottom: 2px solid var(--brand);
+    }
+    .page-title img { height: 17px; }
+    .page-break { break-before: page; }
+
+    /* Rejillas */
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; align-items: start; }
+    .grid--3 { grid-template-columns: 1fr 1fr 1fr; }
+    .col { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+    .span-2 { grid-column: span 2; }
+
+    .card {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px 10px 9px;
+        break-inside: avoid;
+        background: #fff;
+    }
+    .card h2 {
+        margin: 0 0 5px;
+        font-size: 9.6pt;
+        font-weight: 700;
+        color: var(--teal);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .card h2 .num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 17px;
+        height: 17px;
+        padding: 0 4px;
+        border-radius: 5px;
+        background: var(--brand);
+        color: #fff;
+        font-size: 7.6pt;
+        font-family: 'JetBrains Mono', monospace;
+    }
+    .card h3 { margin: 6px 0 3px; font-size: 8.4pt; color: var(--ink); }
+    .card p { margin: 0 0 4px; }
+    .card--warm { border-color: #f3c3b8; background: #fff8f6; }
+    .card--warm h2 { color: var(--coral); }
+    .card--tip { border-color: #b9e8e0; background: #f3fcfa; }
+    .card--tip h2 { color: var(--accent); }
+
+    /* Tablas de comandos */
+    table { width: 100%; border-collapse: collapse; }
+    td, th { padding: 2px 4px; vertical-align: top; text-align: left; border-bottom: 1px solid #edf1f6; }
+    tr:last-child td { border-bottom: 0; }
+    th { font-size: 7.4pt; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line); }
+    table { table-layout: fixed; }
+    td:first-child, th:first-child { width: 56%; }
+    table.t-short td:first-child, table.t-short th:first-child { width: 34%; }
+    table.t-mid td:first-child, table.t-mid th:first-child { width: 44%; }
+    table.t-4 code { white-space: nowrap; font-size: 6.9pt; }
+    td code { font-size: 7.2pt; }
+    table.t-4 td:first-child, table.t-4 th:first-child { width: auto; }
+    table.t-err td:first-child { width: 36%; }
+    table.t-wide td:first-child, table.t-wide th:first-child { width: 66%; }
+    table.t-xwide td:first-child, table.t-xwide th:first-child { width: 74%; }
+    table.t-4.t-sm code { font-size: 6.3pt; }
+    td code, p code, li code {
+        font-size: 7.6pt;
+        background: var(--code-bg);
+        border: 1px solid #e3e8f1;
+        border-radius: 4px;
+        padding: 0 3px;
+        color: #1b2a6b;
+    }
+    td.wrap { white-space: normal; }
+
+    /* Bloques de código */
+    pre {
+        margin: 4px 0 0;
+        padding: 7px 9px;
+        background: #111827;
+        color: #e5e7eb;
+        border-radius: 6px;
+        font-size: 7.3pt;
+        line-height: 1.42;
+        white-space: pre;
+        overflow: hidden;
+    }
+    pre .c { color: #8b95a7; }
+    pre .k { color: #ff7ab2; }
+    pre .s { color: #a5e844; }
+    pre .v { color: #7dd3fc; }
+    .file-tag {
+        display: inline-block;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 7.2pt;
+        font-weight: 600;
+        color: #fff;
+        background: var(--teal);
+        border-radius: 4px 4px 0 0;
+        padding: 1px 7px;
+        margin-top: 4px;
+    }
+    .file-tag + pre { margin-top: 0; border-top-left-radius: 0; }
+
+    ul.tight { margin: 2px 0 0; padding-left: 14px; }
+    ul.tight li { margin: 1px 0; }
+
+    /* Anatomía */
+    .anatomy { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: flex-start; margin: 3px 0 2px; }
+    .anatomy span { display: inline-flex; flex-direction: column; align-items: center; }
+    .anatomy b {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 8pt;
+        font-weight: 600;
+        padding: 1px 6px;
+        border-radius: 5px;
+        border: 1.3px solid currentColor;
+    }
+    .anatomy small { font-size: 6.6pt; color: var(--muted); margin-top: 1px; text-align: center; max-width: 9em; line-height: 1.2; }
+    .a-cmd { color: var(--ink); }
+    .a-flag { color: #c26a00; }
+    .a-val { color: #00877a; }
+    .a-img { color: var(--coral); }
+
+    .glossary { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 12px; }
+    .glossary div { padding: 2px 0; border-bottom: 1px dashed #e5e9f0; }
+    .glossary b { color: var(--teal); }
+
+    .note { font-size: 7.4pt; color: var(--muted); margin-top: 3px; }
+</style>
+</head>
+<body>
+
+<!-- ============================ PÁGINA 1 ============================ -->
+<header class="hero">
+    <div class="hero__title">
+        <img class="hero__mark" src="../img/podman-mark.svg" alt="Logo de Podman">
+        <div>
+            <h1>Chuleta de Podman</h1>
+            <p>Comandos y archivos esenciales · sin daemon y sin root · <strong>Lenguajes y Compiladores</strong></p>
+        </div>
+    </div>
+    <img class="hero__logo-eia" src="../img/logo-eia-blanco.png" alt="Universidad EIA">
+</header>
+
+<div class="grid">
+    <div class="col">
+        <section class="card">
+            <h2><span class="num">0</span>Conceptos clave</h2>
+            <div class="glossary">
+                <div><b>Imagen:</b> plantilla de solo lectura (≈ clase).</div>
+                <div><b>Contenedor:</b> instancia en ejecución (≈ objeto).</div>
+                <div><b>Registro:</b> <code>docker.io</code>, <code>quay.io</code>, <code>ghcr.io</code>.</div>
+                <div><b>Volumen:</b> datos que sobreviven a <code>rm</code>.</div>
+                <div><b>Red:</b> los contenedores se hablan por nombre.</div>
+                <div><b>Pod:</b> contenedores que comparten <code>localhost</code>.</div>
+                <div><b>Rootless:</b> root adentro = tu usuario afuera.</div>
+                <div><b>Sin daemon:</b> cada contenedor es un proceso tuyo.</div>
+            </div>
+            <p class="note"><b>Regla de oro:</b> un contenedor vive mientras viva su proceso principal.</p>
+        </section>
+
+        <section class="card">
+            <h2><span class="num">1</span>Anatomía de <code>podman container run</code></h2>
+            <div class="anatomy">
+                <span class="a-cmd"><b>podman container run</b><small>crea y arranca</small></span>
+                <span class="a-flag"><b>-d</b><small>2º plano</small></span>
+                <span class="a-flag"><b>--name web</b><small>nombre</small></span>
+                <span class="a-val"><b>-p 8080:80</b><small>tu PC : contenedor</small></span>
+                <span class="a-img"><b>docker.io/library/nginx</b><small>imagen (nombre completo)</small></span>
+            </div>
+            <table class="t-short">
+                <tr><th>Opción</th><th>Qué hace</th></tr>
+                <tr><td><code>-d</code></td><td>Segundo plano (<em>detached</em>).</td></tr>
+                <tr><td><code>-it</code></td><td>Interactivo: entras al contenedor.</td></tr>
+                <tr><td><code>--name x</code></td><td>Nombre propio (si no, uno al azar).</td></tr>
+                <tr><td><code>-p 8080:80</code></td><td>Puerto <b>afuera : adentro</b> (afuera ≥ 1024).</td></tr>
+                <tr><td><code>-e CLAVE=valor</code></td><td>Variable de entorno (también <code>--env</code>).</td></tr>
+                <tr><td><code>-v datos:/ruta</code></td><td>Volumen con nombre.</td></tr>
+                <tr><td><code>-v ./dir:/ruta:Z</code></td><td><em>Bind mount</em>; <code>:Z</code> solo con SELinux.</td></tr>
+                <tr><td><code>--network red</code></td><td>Lo une a una red creada antes.</td></tr>
+                <tr><td><code>--pod app</code></td><td>Lo mete en un pod (sin <code>-p</code> propio).</td></tr>
+                <tr><td><code>--rm</code></td><td>Lo borra automáticamente al terminar.</td></tr>
+                <tr><td><code>--userns=keep-id</code></td><td>Tu UID también adentro.</td></tr>
+            </table>
+        </section>
+
+        <section class="card">
+            <h2><span class="num">4</span>Imágenes</h2>
+            <table class="t-wide">
+                <tr><th>Comando</th><th>Qué hace</th></tr>
+                <tr><td><code>podman image pull docker.io/library/nginx</code></td><td>Descarga.</td></tr>
+                <tr><td><code>podman image ls</code></td><td>Las locales.</td></tr>
+                <tr><td><code>podman image build -t app:1.0 .</code></td><td>Construye.</td></tr>
+                <tr><td><code>podman image tag app:1.0 quay.io/yo/app</code></td><td>Renombra.</td></tr>
+                <tr><td><code>podman image push quay.io/yo/app</code></td><td>Sube (antes: <code>podman login</code>).</td></tr>
+                <tr><td><code>podman image rm app:1.0</code></td><td>Borra.</td></tr>
+                <tr><td><code>podman image prune</code></td><td>Borra las huérfanas.</td></tr>
+            </table>
+            <p class="note">Nombre completo: <code>registro/usuario/imagen:etiqueta</code>. Las tuyas: <code>localhost/app:1.0</code>.</p>
+        </section>
+    </div>
+
+    <div class="col">
+        <section class="card">
+            <h2><span class="num">2</span>Ciclo de vida del contenedor</h2>
+            <table>
+                <tr><th>Comando</th><th>Qué hace</th></tr>
+                <tr><td><code>podman container ls</code></td><td>Contenedores activos.</td></tr>
+                <tr><td><code>podman container ls -a</code></td><td>Todos, también los detenidos.</td></tr>
+                <tr><td><code>podman container stop web</code></td><td>Detiene con calma (SIGTERM).</td></tr>
+                <tr><td><code>podman container kill web</code></td><td>Detiene ya (SIGKILL).</td></tr>
+                <tr><td><code>podman container start web</code></td><td>Arranca uno detenido.</td></tr>
+                <tr><td><code>podman container rm web</code></td><td>Borra (debe estar detenido).</td></tr>
+                <tr><td><code>podman container rm -f web</code></td><td>Lo para y lo borra.</td></tr>
+                <tr><td><code>podman container rm -af</code></td><td>Borra <b>todos</b> los contenedores.</td></tr>
+                <tr><td><code>podman container prune</code></td><td>Borra todos los detenidos.</td></tr>
+            </table>
+            <p class="note">Basta con el inicio del ID: <code>podman container rm 3f1c</code>. En Linux, <code>-l</code> = el último creado: <code>podman container logs -l</code>.</p>
+        </section>
+
+        <section class="card">
+            <h2><span class="num">3</span>Inspeccionar y depurar</h2>
+            <table class="t-wide">
+                <tr><th>Comando</th><th>Qué hace</th></tr>
+                <tr><td><code>podman container logs web</code></td><td>Muestra los logs.</td></tr>
+                <tr><td><code>podman container logs -f web</code></td><td>Los sigue en vivo.</td></tr>
+                <tr><td><code>podman container logs --tail 10 -f web</code></td><td>Últimas 10 y sigue.</td></tr>
+                <tr><td><code>podman container exec -it web bash</code></td><td>Terminal dentro.</td></tr>
+                <tr><td><code>podman container inspect web</code></td><td>Detalle en JSON.</td></tr>
+                <tr><td class="wrap" colspan="2" style="width:auto"><code>podman container inspect --format '{{.State.Pid}}' web</code> → un solo dato.</td></tr>
+                <tr><td><code>podman container stats</code></td><td>CPU/RAM en vivo.</td></tr>
+                <tr><td><code>podman container top web user huser</code></td><td>Usuario dentro / host.</td></tr>
+            </table>
+        </section>
+
+        <section class="card card--tip">
+            <h2><span class="num">★</span>De Docker a Podman</h2>
+            <p>Cambia <code>docker</code> por <code>podman</code>; los alias cortos también existen.</p>
+            <table class="t-4 t-sm">
+                <tr><th>Docker</th><th>Podman</th><th>Moderno</th><th>Alias</th></tr>
+                <tr><td><code>docker compose</code></td><td><code>podman compose</code></td><td><code>container run</code></td><td><code>run</code></td></tr>
+                <tr><td><code>Dockerfile</code></td><td><code>Containerfile</code></td><td><code>container ls</code></td><td><code>ps</code></td></tr>
+                <tr><td><code>.dockerignore</code></td><td><code>.containerignore</code></td><td><code>image ls</code></td><td><code>images</code></td></tr>
+                <tr><td>Docker Desktop</td><td>Podman Desktop</td><td><code>image build</code></td><td><code>build</code></td></tr>
+                <tr><td>—</td><td><code>pod</code> · <code>kube</code></td><td><code>image rm</code></td><td><code>rmi</code></td></tr>
+            </table>
+            <p class="note">Scripts viejos: <code>alias docker=podman</code>. Ayuda: <code>podman container --help</code>.</p>
+        </section>
+    </div>
+</div>
+
+<!-- ============================ PÁGINA 2 ============================ -->
+<h2 class="page-title page-break"><img src="../img/podman-mark.svg" alt="">Datos, redes, pods y la máquina virtual</h2>
+<div class="grid">
+    <div class="col">
+        <section class="card">
+            <h2><span class="num">5</span>Volúmenes (datos persistentes)</h2>
+            <table class="t-wide">
+                <tr><th>Comando</th><th>Qué hace</th></tr>
+                <tr><td><code>podman volume ls</code></td><td>Lista los volúmenes.</td></tr>
+                <tr><td><code>podman volume create datos</code></td><td>Crea uno.</td></tr>
+                <tr><td><code>podman volume inspect datos</code></td><td>Dónde y cómo está.</td></tr>
+                <tr><td><code>podman volume export datos -o datos.tar</code></td><td>Respaldo .tar.</td></tr>
+                <tr><td><code>podman volume rm datos</code></td><td>Lo borra si nadie lo usa.</td></tr>
+                <tr><td><code>podman volume prune</code></td><td>Borra los que no se usan.</td></tr>
+            </table>
+            <h3>Tres formas de montar</h3>
+            <ul class="tight">
+                <li><b>Volume:</b> <code>-v datos:/var/lib/mysql</code> → lo administra Podman (para BD).</li>
+                <li><b>Bind mount:</b> <code>-v ./src:/app</code> → carpeta de tu PC (SELinux: <code>:Z</code>).</li>
+                <li><b>tmpfs:</b> <code>--tmpfs /tmp</code> → en RAM, se pierde al apagar.</li>
+                <li>Largo: <code>--mount type=volume,source=datos,destination=/data/db</code>.</li>
+            </ul>
+            <p class="note">Rootless: viven en <code>~/.local/share/containers/storage/volumes</code>. Archivos con dueño «prestado»: <code>podman unshare rm -rf carpeta</code>.</p>
+        </section>
+
+        <section class="card">
+            <h2><span class="num">6</span>Redes</h2>
+            <table class="t-wide">
+                <tr><th>Comando</th><th>Qué hace</th></tr>
+                <tr><td><code>podman network ls</code></td><td>Lista las redes.</td></tr>
+                <tr><td><code>podman network create mired</code></td><td>Crea una (con DNS).</td></tr>
+                <tr><td><code>podman container run --network mired …</code></td><td>Arranca en la red.</td></tr>
+                <tr><td><code>podman network connect mired db</code></td><td>Une uno que ya existe.</td></tr>
+                <tr><td><code>podman network inspect mired</code></td><td>Configuración.</td></tr>
+                <tr><td><code>podman network rm mired</code></td><td>Borra la red.</td></tr>
+            </table>
+            <p class="note">En una red creada por ti el <b>nombre del contenedor</b> es su dirección: <code>db:3306</code>. La red por defecto <code>podman</code> <b>no</b> resuelve nombres.</p>
+        </section>
+
+        <section class="card">
+            <h2><span class="num">9</span><code>podman machine</code> (Windows y macOS)</h2>
+            <table class="t-mid">
+                <tr><th>Comando</th><th>Qué hace</th></tr>
+                <tr><td><code>podman machine init</code></td><td>Crea la VM Linux (una vez).</td></tr>
+                <tr><td><code>podman machine start</code> · <code>stop</code></td><td>Enciende / apaga la VM.</td></tr>
+                <tr><td><code>podman machine ls</code></td><td>Estado y recursos.</td></tr>
+                <tr><td><code>podman machine ssh</code></td><td>Entra a la VM.</td></tr>
+                <tr><td><code>podman machine set --rootful</code></td><td>Modo root (VM apagada).</td></tr>
+                <tr><td><code>podman machine rm</code></td><td>Borra la VM y su contenido.</td></tr>
+            </table>
+            <p class="note">En Linux no hace falta: Podman corre nativo. Windows usa WSL 2 (o Hyper-V); macOS, el hipervisor de Apple.</p>
+        </section>
+    </div>
+
+    <div class="col">
+        <section class="card">
+            <h2><span class="num">8</span>Pods: contenedores que comparten <code>localhost</code></h2>
+            <table class="t-wide">
+                <tr><th>Comando</th><th>Qué hace</th></tr>
+                <tr><td><code>podman pod create --name app -p 8080:80</code></td><td>Crea + publica puertos.</td></tr>
+                <tr><td><code>podman container run -d --pod app …</code></td><td>Entra al pod.</td></tr>
+                <tr><td><code>podman container run --pod new:app …</code></td><td>Pod + contenedor.</td></tr>
+                <tr><td><code>podman pod ls</code></td><td>Lista los pods.</td></tr>
+                <tr><td><code>podman pod stop app</code> · <code>start</code></td><td>Todos a la vez.</td></tr>
+                <tr><td><code>podman pod logs -f app</code></td><td>Logs de todo el pod.</td></tr>
+                <tr><td><code>podman pod inspect app</code></td><td>Detalle en JSON.</td></tr>
+                <tr><td><code>podman pod rm -f app</code></td><td>Pod + contenedores.</td></tr>
+            </table>
+            <ul class="tight">
+                <li>Adentro todos se ven en <code>127.0.0.1:puerto</code> (sin repetir puertos). Los <code>-p</code> van en <code>pod create</code>.</li>
+                <li><b>¿Red o pod?</b> Red: servicios que se hablan por nombre. Pod: piezas que viven y mueren juntas.</li>
+            </ul>
+        </section>
+
+
+        <section class="card card--warm">
+            <h2><span class="num">7</span>Limpieza y espacio en disco</h2>
+            <table>
+                <tr><td><code>podman system df</code></td><td>Cuánto ocupa Podman.</td></tr>
+                <tr><td><code>podman system prune</code></td><td>Borra detenidos, redes e imágenes huérfanas.</td></tr>
+                <tr><td><code>podman system prune -a --volumes</code></td><td><b>¡Todo lo que no esté en uso, datos incluidos!</b></td></tr>
+                <tr><td><code>podman system reset</code></td><td><b>Borra TODO</b> (imágenes, contenedores, volúmenes).</td></tr>
+            </table>
+        </section>
+
+        <section class="card card--tip">
+            <h2><span class="num">10</span>Errores frecuentes</h2>
+            <table class="t-err">
+                <tr><td class="wrap"><b>Se apaga apenas arranca</b></td><td class="wrap">Su proceso terminó: <code>-it</code> o un comando que no termine.</td></tr>
+                <tr><td class="wrap"><b><code>short-name "nginx" did not resolve</code></b></td><td class="wrap">Usa el nombre completo: <code>docker.io/library/nginx</code>.</td></tr>
+                <tr><td class="wrap"><b><code>cannot expose privileged port 80</code></b></td><td class="wrap">Rootless: usa un puerto ≥ 1024, <code>-p 8080:80</code>.</td></tr>
+                <tr><td class="wrap"><b><code>address already in use</code></b></td><td class="wrap">Puerto ocupado: <code>-p 8081:80</code>.</td></tr>
+                <tr><td class="wrap"><b><code>Cannot connect to Podman</code></b></td><td class="wrap">Windows/macOS: <code>podman machine start</code>.</td></tr>
+                <tr><td class="wrap"><b>No conecta por nombre / <code>localhost</code></b></td><td class="wrap">Red propia → nombre. Pod → <code>127.0.0.1</code>.</td></tr>
+                <tr><td class="wrap"><b><code>Permission denied</code> en un bind mount</b></td><td class="wrap">SELinux: agrega <code>:Z</code>. Dueño: <code>--userns=keep-id</code>.</td></tr>
+                <tr><td class="wrap"><b><code>looking up compose provider failed</code></b></td><td class="wrap">Instala <code>podman-compose</code> o <code>docker-compose</code>.</td></tr>
+            </table>
+        </section>
+    </div>
+</div>
+
+<!-- ============================ PÁGINA 3 ============================ -->
+<h2 class="page-title page-break"><img src="../img/podman-mark.svg" alt="">Compose, Kubernetes y servicios</h2>
+<div class="grid">
+    <div class="col">
+        <section class="card">
+            <h2><span class="num">11</span><code>podman compose</code></h2>
+            <p>Usa el mismo <code>docker-compose.yml</code> (o <code>compose.yaml</code>); se ejecuta en su carpeta. Necesita un proveedor: <code>pip install podman-compose</code> o <code>docker-compose</code>.</p>
+            <table>
+                <tr><th>Comando</th><th>Qué hace</th></tr>
+                <tr><td><code>podman compose up -d</code></td><td>Crea red, volúmenes y contenedores.</td></tr>
+                <tr><td><code>podman compose up -d --build</code></td><td>Reconstruye las imágenes con <code>build:</code>.</td></tr>
+                <tr><td><code>podman compose ps</code></td><td>Estado de los servicios.</td></tr>
+                <tr><td><code>podman compose logs -f db</code></td><td>Logs de un servicio en vivo.</td></tr>
+                <tr><td><code>podman compose exec db sh</code></td><td>Terminal dentro de un servicio.</td></tr>
+                <tr><td><code>podman compose stop</code> · <code>start</code></td><td>Detiene / arranca sin borrar.</td></tr>
+                <tr><td><code>podman compose pull</code></td><td>Descarga versiones nuevas.</td></tr>
+                <tr><td><code>podman compose config</code></td><td>YAML final (con <code>${VAR}</code> resueltas).</td></tr>
+                <tr><td><code>podman compose down</code></td><td>Borra contenedores y red.</td></tr>
+                <tr><td><code>podman compose down -v</code></td><td><b>…y los volúmenes (pierdes datos).</b></td></tr>
+            </table>
+            <h3>De <code>podman container run</code> a YAML</h3>
+            <table class="t-4">
+                <tr><td><code>--name</code></td><td><code>container_name:</code></td><td><code>-p</code></td><td><code>ports:</code></td></tr>
+                <tr><td><code>-e</code></td><td><code>environment:</code></td><td><code>-v</code></td><td><code>volumes:</code></td></tr>
+                <tr><td><code>--network</code></td><td>automática</td><td><code>--restart</code></td><td><code>restart:</code></td></tr>
+                <tr><td>imagen</td><td><code>image:</code></td><td>Containerfile</td><td><code>build: .</code></td></tr>
+            </table>
+        </section>
+
+        <section class="card">
+            <h2><span class="num">12</span>Kubernetes: <code>podman kube</code></h2>
+            <table>
+                <tr><th>Comando</th><th>Qué hace</th></tr>
+                <tr><td><code>podman kube generate app -f app.yaml</code></td><td>Exporta un pod a YAML de Kubernetes.</td></tr>
+                <tr><td><code>podman kube play app.yaml</code></td><td>Crea pod, contenedores y volúmenes.</td></tr>
+                <tr><td><code>podman kube play --replace app.yaml</code></td><td>Lo recrea tras editar el YAML.</td></tr>
+                <tr><td><code>podman kube down app.yaml</code></td><td>Lo baja (los volúmenes quedan).</td></tr>
+            </table>
+            <p class="note">El mismo YAML se aplica en un clúster con <code>kubectl apply -f app.yaml</code>.</p>
+        </section>
+    </div>
+
+    <div class="col">
+        <section class="card">
+            <h2><span class="num">13</span>YAML de Kubernetes (pod con dos contenedores)</h2>
+            <span class="file-tag">app.yaml</span>
+<pre><span class="v">apiVersion</span>: v1
+<span class="v">kind</span>: Pod
+<span class="v">metadata</span>:
+  <span class="v">name</span>: world-app
+<span class="v">spec</span>:
+  <span class="v">containers</span>:
+  - <span class="v">name</span>: world-db
+    <span class="v">image</span>: docker.io/library/mariadb:jammy
+    <span class="v">env</span>:
+    - <span class="v">name</span>: MARIADB_ROOT_PASSWORD
+      <span class="v">value</span>: <span class="s">root-secret-password</span>
+    <span class="v">volumeMounts</span>:
+    - <span class="v">mountPath</span>: /var/lib/mysql
+      <span class="v">name</span>: datos
+  - <span class="v">name</span>: phpmyadmin
+    <span class="v">image</span>: docker.io/library/phpmyadmin:5.0.2-apache
+    <span class="v">env</span>:
+    - <span class="v">name</span>: PMA_HOST
+      <span class="v">value</span>: <span class="s">127.0.0.1</span>  <span class="c"># mismo pod</span>
+    <span class="v">ports</span>:
+    - <span class="v">containerPort</span>: 80
+      <span class="v">hostPort</span>: 8080
+  <span class="v">volumes</span>:
+  - <span class="v">name</span>: datos
+    <span class="v">persistentVolumeClaim</span>:
+      <span class="v">claimName</span>: mariadb-data  <span class="c"># volumen</span></pre>
+        </section>
+
+        <section class="card">
+            <h2><span class="num">14</span>Quadlet: contenedores como servicios (Linux)</h2>
+            <span class="file-tag">~/.config/containers/systemd/web.container</span>
+<pre><span class="k">[Unit]</span>
+<span class="v">Description</span>=Servidor web nginx
+<span class="k">[Container]</span>
+<span class="v">Image</span>=docker.io/library/nginx:alpine
+<span class="v">ContainerName</span>=web
+<span class="v">PublishPort</span>=8080:80
+<span class="v">Volume</span>=web-data:/usr/share/nginx/html
+<span class="k">[Service]</span>
+<span class="v">Restart</span>=always
+<span class="k">[Install]</span>
+<span class="v">WantedBy</span>=default.target</pre>
+<pre>systemctl --user daemon-reload
+systemctl --user start web
+journalctl --user -u web -f
+loginctl enable-linger $USER  <span class="c"># sin iniciar sesión</span></pre>
+            <p class="note">También existen <code>.pod</code>, <code>.volume</code>, <code>.network</code> y <code>.kube</code>.</p>
+        </section>
+    </div>
+</div>
+
+<!-- ============================ PÁGINA 4 ============================ -->
+<h2 class="page-title page-break"><img src="../img/podman-mark.svg" alt="">Archivos: Containerfile, .containerignore, compose y .env</h2>
+<div class="grid">
+    <div class="col">
+        <section class="card">
+            <h2><span class="num">15</span>Instrucciones del Containerfile</h2>
+            <table class="t-mid">
+                <tr><th>Instrucción</th><th>Para qué</th></tr>
+                <tr><td><code>FROM imagen:tag</code></td><td>Imagen base (siempre la primera).</td></tr>
+                <tr><td><code>WORKDIR /app</code></td><td>Carpeta de trabajo.</td></tr>
+                <tr><td><code>COPY origen destino</code></td><td>Copia archivos de tu PC.</td></tr>
+                <tr><td><code>RUN comando</code></td><td>Se ejecuta <b>al construir</b>.</td></tr>
+                <tr><td><code>ENV CLAVE=valor</code></td><td>Variable de entorno.</td></tr>
+                <tr><td><code>ARG VERSION=1</code></td><td>Variable solo de construcción.</td></tr>
+                <tr><td><code>EXPOSE 8080</code></td><td>Documenta el puerto (igual usa <code>-p</code>).</td></tr>
+                <tr><td><code>USER app</code></td><td>Usuario sin privilegios.</td></tr>
+                <tr><td><code>CMD ["java","App"]</code></td><td>Se ejecuta <b>al arrancar</b>; se puede reemplazar.</td></tr>
+                <tr><td><code>ENTRYPOINT [...]</code></td><td>Programa fijo; <code>CMD</code> pasa a ser sus argumentos.</td></tr>
+            </table>
+            <p class="note"><code>podman image build</code> busca <code>Containerfile</code> y luego <code>Dockerfile</code>. Comentarios siempre en su propia línea. Cada instrucción es una <b>capa</b> en caché: pon arriba lo que cambia poco.</p>
+        </section>
+
+        <section class="card">
+            <h2><span class="num">16</span>Containerfile: programa en Java</h2>
+            <span class="file-tag">Containerfile</span>
+<pre><span class="c"># Imagen base con Java 21</span>
+<span class="k">FROM</span> docker.io/library/eclipse-temurin:21-jdk
+<span class="k">WORKDIR</span> /app
+<span class="c"># Copio y compilo (al construir)</span>
+<span class="k">COPY</span> Hola.java .
+<span class="k">RUN</span> javac Hola.java
+<span class="c"># Ejecuto (al arrancar)</span>
+<span class="k">CMD</span> [<span class="s">"java"</span>, <span class="s">"Hola"</span>]</pre>
+<pre><span class="c"># Construir y ejecutar</span>
+podman image build -t hola-java:1.0 .
+podman container run --rm -e NOMBRE=EIA hola-java:1.0</pre>
+        </section>
+
+        <section class="card">
+            <h2><span class="num">17</span>Containerfile: Node.js (con caché)</h2>
+            <span class="file-tag">Containerfile</span>
+<pre><span class="k">FROM</span> docker.io/library/node:20-alpine
+<span class="k">WORKDIR</span> /app
+<span class="c"># 1. Dependencias (cambian poco)</span>
+<span class="k">COPY</span> package*.json ./
+<span class="k">RUN</span> npm install
+<span class="c"># 2. Código (cambia siempre)</span>
+<span class="k">COPY</span> . .
+<span class="k">EXPOSE</span> 3000
+<span class="k">CMD</span> [<span class="s">"npm"</span>, <span class="s">"start"</span>]</pre>
+            <span class="file-tag">.containerignore (o .dockerignore)</span>
+<pre>node_modules
+.git
+.env
+*.log</pre>
+        </section>
+    </div>
+
+    <div class="col">
+        <section class="card">
+            <h2><span class="num">18</span>docker-compose.yml: app + MariaDB + phpMyAdmin</h2>
+            <span class="file-tag">docker-compose.yml</span>
+<pre><span class="v">services</span>:
+  <span class="v">web</span>:
+    <span class="v">build</span>: .  <span class="c"># usa el Containerfile</span>
+    <span class="v">ports</span>:
+      - <span class="s">"3000:3000"</span>
+    <span class="v">environment</span>:
+      <span class="v">DB_HOST</span>: db  <span class="c"># nombre del servicio</span>
+      <span class="v">DB_PASSWORD</span>: <span class="s">${DB_PASSWORD}</span>
+    <span class="v">depends_on</span>:
+      - db
+    <span class="v">restart</span>: always
+
+  <span class="v">db</span>:
+    <span class="v">image</span>: docker.io/library/mariadb:jammy
+    <span class="v">container_name</span>: world-db
+    <span class="v">environment</span>:
+      <span class="v">MARIADB_ROOT_PASSWORD</span>: <span class="s">${DB_PASSWORD}</span>
+      <span class="v">MARIADB_DATABASE</span>: world-db
+    <span class="v">volumes</span>:
+      - db-data:/var/lib/mysql               <span class="c"># volumen</span>
+      - ./sql:/docker-entrypoint-initdb.d:Z  <span class="c"># bind</span>
+
+  <span class="v">phpmyadmin</span>:
+    <span class="v">image</span>: docker.io/library/phpmyadmin:5.0.2-apache
+    <span class="v">depends_on</span>:
+      - db
+    <span class="v">ports</span>:
+      - <span class="s">"8080:80"</span>
+    <span class="v">environment</span>:
+      <span class="v">PMA_HOST</span>: db
+
+<span class="v">volumes</span>:
+  <span class="v">db-data</span>:</pre>
+            <ul class="tight">
+                <li>Compose crea <b>una red automática</b> (con DNS): <code>web</code> llega a la BD como <code>db</code>.</li>
+                <li>Los <code>.sql</code> de <code>./sql</code> se ejecutan la primera vez que se crea la BD. <code>:Z</code> solo hace falta con SELinux.</li>
+                <li>Escribe nombres de imagen completos; <code>version:</code> ya no es necesario.</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2><span class="num">19</span>.env: variables para Compose</h2>
+            <span class="file-tag">.env (misma carpeta que el YAML)</span>
+<pre><span class="v">DB_PASSWORD</span>=root-secret-password
+<span class="v">MONGO_USERNAME</span>=strider
+<span class="v">MONGO_DB_NAME</span>=pokemonDB</pre>
+            <ul class="tight">
+                <li>Compose reemplaza cada <code>${VAR}</code> del YAML con su valor.</li>
+                <li>Comprueba el resultado con <code>podman compose config</code>.</li>
+                <li>Agrega <code>.env</code> a <code>.gitignore</code>: nunca subas claves reales.</li>
+            </ul>
+        </section>
+    </div>
+</div>
+
+<!-- ============================ PÁGINA 5 ============================ -->
+<h2 class="page-title page-break"><img src="../img/podman-mark.svg" alt="">Recetas listas para copiar y qué opción usar</h2>
+<div class="grid">
+    <div class="col">
+        <section class="card">
+            <h2><span class="num">20</span>Instalar y verificar</h2>
+<pre><span class="c"># Windows / macOS (tras instalar Podman Desktop)</span>
+podman machine init
+podman machine start
+<span class="c"># Linux</span>
+sudo apt install podman   <span class="c"># o: sudo dnf install podman</span>
+<span class="c"># Todos</span>
+podman --version
+podman container run quay.io/podman/hello</pre>
+        </section>
+
+        <section class="card">
+            <h2><span class="num">21</span>Servidor web nginx</h2>
+<pre>podman container run -d --name proxy -p 8080:80 \
+  docker.io/library/nginx
+<span class="c"># Abre http://localhost:8080</span>
+podman container logs -f proxy
+podman container rm -f proxy</pre>
+        </section>
+
+        <section class="card">
+            <h2><span class="num">22</span>Ubuntu: entrar y mantenerlo vivo</h2>
+<pre><span class="c"># Entrar a una terminal (exit para salir)</span>
+podman container run -it --rm docker.io/library/ubuntu
+
+<span class="c"># Dejarlo corriendo y conectarse después</span>
+podman container run -d --name alwaysup \
+  docker.io/library/ubuntu tail -f /dev/null
+podman container exec -it alwaysup bash</pre>
+        </section>
+
+        <section class="card">
+            <h2><span class="num">23</span>MariaDB + phpMyAdmin con red</h2>
+<pre>podman network create world-app
+
+podman container run -d --name world-db \
+  -e MARIADB_USER=example-user \
+  -e MARIADB_PASSWORD=user-password \
+  -e MARIADB_ROOT_PASSWORD=root-secret-password \
+  -e MARIADB_DATABASE=world-db \
+  -v mariadb-data:/var/lib/mysql \
+  --network world-app \
+  docker.io/library/mariadb:jammy
+
+<span class="c"># phpMyAdmin en localhost:8080 (servidor: world-db)</span>
+podman container run -d --name phpmyadmin -p 8080:80 \
+  -e PMA_ARBITRARY=1 --network world-app \
+  docker.io/library/phpmyadmin:5.0.2-apache</pre>
+            <p class="note">El <code>\</code> parte el comando en Bash/Git Bash. En PowerShell usa <code>`</code>; en CMD usa <code>^</code>.</p>
+        </section>
+    </div>
+
+    <div class="col">
+        <section class="card">
+            <h2><span class="num">24</span>Lo mismo, pero en un pod</h2>
+<pre>podman pod create --name world-app -p 8080:80
+
+podman container run -d --pod world-app \
+  --name world-db \
+  -e MARIADB_ROOT_PASSWORD=root-secret-password \
+  -e MARIADB_DATABASE=world-db \
+  -v mariadb-data:/var/lib/mysql \
+  docker.io/library/mariadb:jammy
+
+<span class="c"># Misma red: la BD está en 127.0.0.1</span>
+podman container run -d --pod world-app \
+  --name phpmyadmin -e PMA_HOST=127.0.0.1 \
+  docker.io/library/phpmyadmin:5.0.2-apache
+
+<span class="c"># Llevarlo a YAML y recrearlo desde el archivo</span>
+podman kube generate world-app -f world-app.yaml
+podman pod rm -f world-app
+podman kube play world-app.yaml</pre>
+        </section>
+
+        <section class="card">
+            <h2><span class="num">25</span>Publicar archivos estáticos con nginx</h2>
+            <span class="file-tag">Containerfile</span>
+<pre><span class="k">FROM</span> docker.io/library/nginx:alpine
+<span class="k">COPY</span> *.html /usr/share/nginx/html/
+<span class="k">COPY</span> img/ /usr/share/nginx/html/img/
+<span class="k">EXPOSE</span> 80</pre>
+<pre>podman image build -t repaso-web .
+podman container run -d --name repaso \
+  -p 8080:80 repaso-web</pre>
+        </section>
+
+        <section class="card card--tip">
+            <h2><span class="num">26</span>¿Qué opción uso?</h2>
+            <table class="t-mid">
+                <tr><th>Necesito…</th><th>Opción</th></tr>
+                <tr><td class="wrap">Probar algo rápido</td><td><code>container run --rm -it</code></td></tr>
+                <tr><td class="wrap">Servicios que se hablan por nombre</td><td><code>network create</code> + <code>--network</code></td></tr>
+                <tr><td class="wrap">Piezas que viven juntas, por <code>localhost</code></td><td><code>pod create</code> + <code>--pod</code></td></tr>
+                <tr><td class="wrap">Proyecto en un archivo, igual que en Docker</td><td><code>podman compose up -d</code></td></tr>
+                <tr><td class="wrap">Practicar / llevar a Kubernetes</td><td><code>kube generate</code> · <code>kube play</code></td></tr>
+                <tr><td class="wrap">Que arranque con el sistema (Linux)</td><td>Quadlet + systemd</td></tr>
+                <tr><td class="wrap">Hacerlo con clics</td><td>Podman Desktop</td></tr>
+            </table>
+            <p class="note">Presentación completa e interactiva: <b>podman.html</b> en el repositorio del curso.</p>
+        </section>
+    </div>
+</div>
+
+</body>
+</html>
