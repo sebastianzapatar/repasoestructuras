@@ -680,6 +680,23 @@
         /* Ruta de 9 pasos (3 x 3) */
         .route--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         .route--3 .route__step { font-size: 0.44em; }
+        /* Pasos de la ruta como enlaces a cada sección */
+        .reveal a.route__step {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+            transition: border-color 0.14s ease-out, background-color 0.14s ease-out, transform 0.14s ease-out;
+        }
+        .reveal a.route__step:hover {
+            border-color: var(--steam-accent);
+            background: rgba(0, 219, 194, 0.1);
+            transform: translateY(-2px);
+        }
+        .reveal a.route__step:focus-visible { outline: 2px solid var(--steam-accent); outline-offset: 3px; }
+        .route__go { float: right; color: var(--steam-accent); font-weight: 600; }
+        .reveal a.back-link { font-size: 0.4em; padding: var(--space-2) var(--space-4); }
+        @media (hover: none) { .reveal a.route__step:hover { transform: none; } }
+        @media (prefers-reduced-motion: reduce) { .reveal a.route__step { transition: none; } }
 
         /* Offline fallback if Reveal.js CDN is unavailable */
         body.reveal-offline .reveal {
@@ -833,19 +850,19 @@
             </section>
 
             <!-- Ruta de la clase -->
-            <section>
+            <section id="agenda">
                 <h3>Ruta de la clase</h3>
-                <p class="slide-lead">Cada sección termina con comandos que puedes copiar y ejecutar tal cual en tu terminal (botón <strong>Copiar</strong>). Si ya viste Docker, casi todo es cambiar <code>docker</code> por <code>podman</code>.</p>
+                <p class="slide-lead">Cada sección termina con comandos que puedes copiar y ejecutar tal cual en tu terminal (botón <strong>Copiar</strong>). Si ya viste Docker, casi todo es cambiar <code>docker</code> por <code>podman</code>. <strong class="accent">Haz clic en una sección para ir directo.</strong></p>
                 <div class="route route--3">
-                    <div class="route__step"><span class="route__num">01</span><span class="route__title">Contenedores y Podman</span><span class="route__desc">Sin daemon, sin root: qué cambia frente a Docker.</span></div>
-                    <div class="route__step"><span class="route__num">02</span><span class="route__title">Primer contenedor</span><span class="route__desc">Instalación, <code>podman machine</code> y comandos básicos.</span></div>
-                    <div class="route__step"><span class="route__num">03</span><span class="route__title">Linux en Podman</span><span class="route__desc">Ubuntu interactivo, mantenerlo vivo, entrar y apagar.</span></div>
-                    <div class="route__step"><span class="route__num">04</span><span class="route__title">Puertos y logs</span><span class="route__desc">Exponer un servidor web nginx al navegador.</span></div>
-                    <div class="route__step"><span class="route__num">05</span><span class="route__title">Datos y redes</span><span class="route__desc">MariaDB, volúmenes, phpMyAdmin y networks.</span></div>
-                    <div class="route__step"><span class="route__num">06</span><span class="route__title">Pods y Kubernetes</span><span class="route__desc">Contenedores que comparten <code>localhost</code> y YAML de Kubernetes.</span></div>
-                    <div class="route__step"><span class="route__num">07</span><span class="route__title">Compose y servicios</span><span class="route__desc"><code>podman compose</code> y Quadlet (systemd).</span></div>
-                    <div class="route__step"><span class="route__num">08</span><span class="route__title">Containerfile</span><span class="route__desc">Construir tus propias imágenes.</span></div>
-                    <div class="route__step"><span class="route__num">09</span><span class="route__title">Retos y decisión</span><span class="route__desc">Errores típicos, Docker vs. Podman y qué opción usar.</span></div>
+                    <a class="route__step" href="#/s1"><span class="route__num">01<span class="route__go" aria-hidden="true">→</span></span><span class="route__title">Contenedores y Podman</span><span class="route__desc">Sin daemon, sin root: qué cambia frente a Docker.</span></a>
+                    <a class="route__step" href="#/s2"><span class="route__num">02<span class="route__go" aria-hidden="true">→</span></span><span class="route__title">Primer contenedor</span><span class="route__desc">Instalación, <code>podman machine</code> y comandos básicos.</span></a>
+                    <a class="route__step" href="#/s3"><span class="route__num">03<span class="route__go" aria-hidden="true">→</span></span><span class="route__title">Linux en Podman</span><span class="route__desc">Ubuntu interactivo, mantenerlo vivo, entrar y apagar.</span></a>
+                    <a class="route__step" href="#/s4"><span class="route__num">04<span class="route__go" aria-hidden="true">→</span></span><span class="route__title">Puertos y logs</span><span class="route__desc">Exponer un servidor web nginx al navegador.</span></a>
+                    <a class="route__step" href="#/s5"><span class="route__num">05<span class="route__go" aria-hidden="true">→</span></span><span class="route__title">Datos y redes</span><span class="route__desc">MariaDB, volúmenes, phpMyAdmin y networks.</span></a>
+                    <a class="route__step" href="#/s6"><span class="route__num">06<span class="route__go" aria-hidden="true">→</span></span><span class="route__title">Pods y Kubernetes</span><span class="route__desc">Contenedores que comparten <code>localhost</code> y YAML de Kubernetes.</span></a>
+                    <a class="route__step" href="#/s7"><span class="route__num">07<span class="route__go" aria-hidden="true">→</span></span><span class="route__title">Compose y servicios</span><span class="route__desc"><code>podman compose</code> y Quadlet (systemd).</span></a>
+                    <a class="route__step" href="#/s8"><span class="route__num">08<span class="route__go" aria-hidden="true">→</span></span><span class="route__title">Containerfile</span><span class="route__desc">Construir tus propias imágenes.</span></a>
+                    <a class="route__step" href="#/s9"><span class="route__num">09<span class="route__go" aria-hidden="true">→</span></span><span class="route__title">Retos y decisión</span><span class="route__desc">Errores típicos, Docker vs. Podman y qué opción usar.</span></a>
                 </div>
             </section>
 
@@ -853,9 +870,12 @@
             <!-- 1. Contenedores y Podman -->
             <!-- ============================================================ -->
             <section>
-                <section class="slide-cover">
+                <section class="slide-cover" id="s1">
                     <h2>1. Contenedores y Podman</h2>
                     <p class="section-subtitle">¿Qué problema resuelve y en qué se diferencia de Docker?</p>
+                    <nav class="resource-links" aria-label="Navegación">
+                        <a class="resource-link back-link" href="#/agenda"><span>← Ruta de la clase</span></a>
+                    </nav>
                 </section>
 
                 <section>
@@ -1077,9 +1097,12 @@ podman container ls                                # los "objetos"
             <!-- 2. Primer contenedor -->
             <!-- ============================================================ -->
             <section>
-                <section class="slide-cover">
+                <section class="slide-cover" id="s2">
                     <h2>2. Nuestro primer contenedor</h2>
                     <p class="section-subtitle">Instalación, podman machine y comandos básicos</p>
+                    <nav class="resource-links" aria-label="Navegación">
+                        <a class="resource-link back-link" href="#/agenda"><span>← Ruta de la clase</span></a>
+                    </nav>
                 </section>
 
                 <section>
@@ -1295,9 +1318,12 @@ podman container rm implementacion
             <!-- 3. Linux en Podman -->
             <!-- ============================================================ -->
             <section>
-                <section class="slide-cover">
+                <section class="slide-cover" id="s3">
                     <h2>3. Correr Linux en Podman</h2>
                     <p class="section-subtitle">Un Ubuntu completo en segundos</p>
+                    <nav class="resource-links" aria-label="Navegación">
+                        <a class="resource-link back-link" href="#/agenda"><span>← Ruta de la clase</span></a>
+                    </nav>
                 </section>
 
                 <section>
@@ -1432,9 +1458,12 @@ kill -9 1880   # ¡sin sudo! en rootless el proceso es TUYO
             <!-- 4. Puertos y logs -->
             <!-- ============================================================ -->
             <section>
-                <section class="slide-cover">
+                <section class="slide-cover" id="s4">
                     <h2>4. Exponer un contenedor</h2>
                     <p class="section-subtitle">Un servidor web nginx en tu navegador</p>
+                    <nav class="resource-links" aria-label="Navegación">
+                        <a class="resource-link back-link" href="#/agenda"><span>← Ruta de la clase</span></a>
+                    </nav>
                 </section>
 
                 <section>
@@ -1511,9 +1540,12 @@ podman container rm -f proxy  # lo para y lo borra en un solo paso
             <!-- 5. Datos y redes -->
             <!-- ============================================================ -->
             <section>
-                <section class="slide-cover">
+                <section class="slide-cover" id="s5">
                     <h2>5. Datos y redes</h2>
                     <p class="section-subtitle">MariaDB · Volúmenes · phpMyAdmin · Networks</p>
+                    <nav class="resource-links" aria-label="Navegación">
+                        <a class="resource-link back-link" href="#/agenda"><span>← Ruta de la clase</span></a>
+                    </nav>
                 </section>
 
                 <section>
@@ -1822,9 +1854,12 @@ podman container run --name phpmyadmin -d -e PMA_ARBITRARY=1 -p 8080:80 \
             <!-- 6. Pods y Kubernetes -->
             <!-- ============================================================ -->
             <section>
-                <section class="slide-cover">
+                <section class="slide-cover" id="s6">
                     <h2>6. Pods y Kubernetes</h2>
                     <p class="section-subtitle">Lo que le da nombre a Podman</p>
+                    <nav class="resource-links" aria-label="Navegación">
+                        <a class="resource-link back-link" href="#/agenda"><span>← Ruta de la clase</span></a>
+                    </nav>
                 </section>
 
                 <section>
@@ -1990,9 +2025,12 @@ spec:
             <!-- 7. Compose y servicios -->
             <!-- ============================================================ -->
             <section>
-                <section class="slide-cover">
+                <section class="slide-cover" id="s7">
                     <h2>7. Compose y servicios</h2>
                     <p class="section-subtitle"><code>podman compose</code> y Quadlet</p>
+                    <nav class="resource-links" aria-label="Navegación">
+                        <a class="resource-link back-link" href="#/agenda"><span>← Ruta de la clase</span></a>
+                    </nav>
                 </section>
 
                 <section>
@@ -2248,9 +2286,12 @@ loginctl enable-linger $USER
             <!-- 8. Containerfile -->
             <!-- ============================================================ -->
             <section>
-                <section class="slide-cover">
+                <section class="slide-cover" id="s8">
                     <h2>8. Containerfile</h2>
                     <p class="section-subtitle">Construye tus propias imágenes</p>
+                    <nav class="resource-links" aria-label="Navegación">
+                        <a class="resource-link back-link" href="#/agenda"><span>← Ruta de la clase</span></a>
+                    </nav>
                 </section>
 
                 <section>
@@ -2415,9 +2456,12 @@ podman compose up -d --build web
             <!-- 9. Retos y decisión -->
             <!-- ============================================================ -->
             <section>
-                <section class="slide-cover">
+                <section class="slide-cover" id="s9">
                     <h2>9. Retos y decisión</h2>
                     <p class="section-subtitle">Errores reales · Docker vs. Podman · qué opción usar</p>
+                    <nav class="resource-links" aria-label="Navegación">
+                        <a class="resource-link back-link" href="#/agenda"><span>← Ruta de la clase</span></a>
+                    </nav>
                 </section>
 
                 <section>
