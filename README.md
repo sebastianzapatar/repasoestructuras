@@ -65,7 +65,8 @@ cd chuleta
 
 Versión de la clase de contenedores usando **Podman**, con la misma estructura, estilo y diagramas que `docker.html` y el logo oficial del proyecto (`img/podman-mark.svg`, recortado del logo del repositorio de Podman). Se abre desde el botón **Podman** de la portada de `index.html`.
 
-* **Contenedores y Podman**: qué es, arquitectura sin daemon (Docker vs. Podman) y modo *rootless* (user namespaces).
+* **Contenedores y Podman**: qué problema resuelve, qué es Podman, VM vs. contenedores e imagen vs. contenedor.
+* **Arquitectura y rootless**: las piezas de Podman (libpod, conmon, crun, Buildah…), qué pasa paso a paso en `podman container run`, Docker vs. Podman, `podman machine`, dónde se guarda cada cosa, qué es rootless, user namespaces, rootless vs. rootful y sus límites.
 * **Primer contenedor**: Podman Desktop, `podman machine` (Windows/macOS), `quay.io/podman/hello`, nombres completos de imagen y equivalencias Docker → Podman.
 * **Linux, puertos y logs**: los mismos ejercicios de `docker.html` (Ubuntu, nginx con `-p 8080:80`), con las diferencias de rootless (puertos ≥ 1024, `kill` sin `sudo`).
 * **Datos y redes**: MariaDB, volúmenes (`:Z` con SELinux), phpMyAdmin y networks con DNS.

@@ -680,6 +680,25 @@
         /* Ruta de 9 pasos (3 x 3) */
         .route--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         .route--3 .route__step { font-size: 0.44em; }
+        /* Ruta de 10 pasos (5 x 2) y flujo de 8 pasos (4 x 2) */
+        .route--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+        .route--5 .route__step { font-size: 0.4em; }
+        .route--flow { margin-top: var(--space-2); }
+        .route--flow .route__step { font-size: 0.4em; }
+        /* Etiqueta de parte (Arquitectura 1/5, Rootless 2/5…) */
+        .reveal p.eyebrow {
+            display: inline-block;
+            margin: 0 0 var(--space-2);
+            padding: 3px 12px;
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 0.36em;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--steam-peach);
+            border: 1px solid rgba(255, 188, 125, 0.4);
+            border-radius: 999px;
+        }
         /* Pasos de la ruta como enlaces a cada sección */
         .reveal a.route__step {
             display: block;
@@ -853,16 +872,17 @@
             <section id="agenda">
                 <h3>Ruta de la clase</h3>
                 <p class="slide-lead">Cada sección termina con comandos que puedes copiar y ejecutar tal cual en tu terminal (botón <strong>Copiar</strong>). Si ya viste Docker, casi todo es cambiar <code>docker</code> por <code>podman</code>. <strong class="accent">Haz clic en una sección para ir directo.</strong></p>
-                <div class="route route--3">
-                    <a class="route__step" href="#/s1"><span class="route__num">01<span class="route__go" aria-hidden="true">→</span></span><span class="route__title">Contenedores y Podman</span><span class="route__desc">Sin daemon, sin root: qué cambia frente a Docker.</span></a>
-                    <a class="route__step" href="#/s2"><span class="route__num">02<span class="route__go" aria-hidden="true">→</span></span><span class="route__title">Primer contenedor</span><span class="route__desc">Instalación, <code>podman machine</code> y comandos básicos.</span></a>
-                    <a class="route__step" href="#/s3"><span class="route__num">03<span class="route__go" aria-hidden="true">→</span></span><span class="route__title">Linux en Podman</span><span class="route__desc">Ubuntu interactivo, mantenerlo vivo, entrar y apagar.</span></a>
-                    <a class="route__step" href="#/s4"><span class="route__num">04<span class="route__go" aria-hidden="true">→</span></span><span class="route__title">Puertos y logs</span><span class="route__desc">Exponer un servidor web nginx al navegador.</span></a>
-                    <a class="route__step" href="#/s5"><span class="route__num">05<span class="route__go" aria-hidden="true">→</span></span><span class="route__title">Datos y redes</span><span class="route__desc">MariaDB, volúmenes, phpMyAdmin y networks.</span></a>
-                    <a class="route__step" href="#/s6"><span class="route__num">06<span class="route__go" aria-hidden="true">→</span></span><span class="route__title">Pods y Kubernetes</span><span class="route__desc">Contenedores que comparten <code>localhost</code> y YAML de Kubernetes.</span></a>
-                    <a class="route__step" href="#/s7"><span class="route__num">07<span class="route__go" aria-hidden="true">→</span></span><span class="route__title">Compose y servicios</span><span class="route__desc"><code>podman compose</code> y Quadlet (systemd).</span></a>
-                    <a class="route__step" href="#/s8"><span class="route__num">08<span class="route__go" aria-hidden="true">→</span></span><span class="route__title">Containerfile</span><span class="route__desc">Construir tus propias imágenes.</span></a>
-                    <a class="route__step" href="#/s9"><span class="route__num">09<span class="route__go" aria-hidden="true">→</span></span><span class="route__title">Retos y decisión</span><span class="route__desc">Errores típicos, Docker vs. Podman y qué opción usar.</span></a>
+                <div class="route route--5">
+                    <a class="route__step" href="#/s1"><span class="route__num">01<span class="route__go" aria-hidden="true">→</span></span><span class="route__title">Contenedores y Podman</span><span class="route__desc">Qué problema resuelve y qué es Podman.</span></a>
+                    <a class="route__step" href="#/s2"><span class="route__num">02<span class="route__go" aria-hidden="true">→</span></span><span class="route__title">Arquitectura y rootless</span><span class="route__desc">Cómo está hecho por dentro y por qué no usa root.</span></a>
+                    <a class="route__step" href="#/s3"><span class="route__num">03<span class="route__go" aria-hidden="true">→</span></span><span class="route__title">Primer contenedor</span><span class="route__desc">Instalación, <code>podman machine</code> y comandos básicos.</span></a>
+                    <a class="route__step" href="#/s4"><span class="route__num">04<span class="route__go" aria-hidden="true">→</span></span><span class="route__title">Linux en Podman</span><span class="route__desc">Ubuntu interactivo, mantenerlo vivo, entrar y apagar.</span></a>
+                    <a class="route__step" href="#/s5"><span class="route__num">05<span class="route__go" aria-hidden="true">→</span></span><span class="route__title">Puertos y logs</span><span class="route__desc">Exponer nginx al navegador.</span></a>
+                    <a class="route__step" href="#/s6"><span class="route__num">06<span class="route__go" aria-hidden="true">→</span></span><span class="route__title">Datos y redes</span><span class="route__desc">MariaDB, volúmenes, phpMyAdmin y networks.</span></a>
+                    <a class="route__step" href="#/s7"><span class="route__num">07<span class="route__go" aria-hidden="true">→</span></span><span class="route__title">Pods y Kubernetes</span><span class="route__desc">Contenedores que comparten <code>localhost</code>.</span></a>
+                    <a class="route__step" href="#/s8"><span class="route__num">08<span class="route__go" aria-hidden="true">→</span></span><span class="route__title">Compose y servicios</span><span class="route__desc"><code>podman compose</code> y Quadlet.</span></a>
+                    <a class="route__step" href="#/s9"><span class="route__num">09<span class="route__go" aria-hidden="true">→</span></span><span class="route__title">Containerfile</span><span class="route__desc">Construir tus propias imágenes.</span></a>
+                    <a class="route__step" href="#/s10"><span class="route__num">10<span class="route__go" aria-hidden="true">→</span></span><span class="route__title">Retos y decisión</span><span class="route__desc">Errores, Docker vs. Podman y qué opción usar.</span></a>
                 </div>
             </section>
 
@@ -872,7 +892,7 @@
             <section>
                 <section class="slide-cover" id="s1">
                     <h2>1. Contenedores y Podman</h2>
-                    <p class="section-subtitle">¿Qué problema resuelve y en qué se diferencia de Docker?</p>
+                    <p class="section-subtitle">¿Qué problema resuelve Podman?</p>
                     <nav class="resource-links" aria-label="Navegación">
                         <a class="resource-link back-link" href="#/agenda"><span>← Ruta de la clase</span></a>
                     </nav>
@@ -973,8 +993,152 @@
                     <p class="muted-note"><strong class="peach">Virtualización:</strong> simula hardware completo para particionar un servidor físico en varias máquinas virtuales. <strong class="accent">Contenedores:</strong> aíslan procesos sobre el mismo kernel; garantizan que la app funcione aunque cambie el entorno, en un «plano menor» que una VM.</p>
                 </section>
 
+
                 <section>
-                    <h3>Docker vs. Podman: la arquitectura</h3>
+                    <h3>¿Qué es un contenedor?</h3>
+                    <ul class="feature-list">
+                        <li><span class="accent">Una agrupación de procesos aislados.</span> Si ejecutas <code>ps</code> dentro de un contenedor solo ves sus propios procesos.</li>
+                        <li><span class="accent">Una entidad lógica, no una máquina.</span> No emula hardware ni arranca otro sistema operativo; usa el kernel del host con límites (namespaces y cgroups).</li>
+                        <li><span class="accent">Tiene su propio disco.</span> Podman le dice: «de aquí para arriba este sistema de archivos es tuyo, pero no puedes subir más arriba».</li>
+                        <li><span class="accent">Corre nativo solo en Linux.</span> En Windows y macOS, <code>podman machine</code> crea una VM Linux liviana (WSL 2 o Hyper-V en Windows; el hipervisor de Apple en macOS) donde viven los contenedores.</li>
+                    </ul>
+                </section>
+
+
+                <section>
+                    <h3>Imagen vs. Contenedor</h3>
+                    <p class="slide-lead">La misma relación que ya conoces de Java entre una <strong>clase</strong> y sus <strong>objetos</strong>.</p>
+                    <div class="split-grid">
+                        <div class="box">
+                            <span class="card-title">Imagen ≈ Clase</span>
+                            <span class="card-desc">Plantilla de <strong>solo lectura</strong> con el sistema de archivos y el comando de arranque. Se descarga una vez.</span>
+                            <p>Ej: <code>docker.io/library/nginx</code>, <code>quay.io/podman/hello</code></p>
+                        </div>
+                        <div class="box box--answer">
+                            <span class="card-title">Contenedor ≈ Objeto (<code>new</code>)</span>
+                            <span class="card-desc">Instancia <strong>en ejecución</strong> de una imagen, con su propio estado. De una imagen salen muchos contenedores.</span>
+                            <p>Ej: <code>proxy</code>, <code>web2</code> (dos nginx distintos)</p>
+                        </div>
+                    </div>
+                    <div class="term">
+                        <div class="term__bar"><span class="term__dot term__dot--r"></span><span class="term__dot term__dot--y"></span><span class="term__dot term__dot--g"></span><span class="term__title">terminal</span></div>
+                        <pre><code class="bash" data-trim data-noescape>
+podman image ls                                    # las "clases"
+podman container run -d --name proxy docker.io/library/nginx  # 1
+podman container run -d --name web2  docker.io/library/nginx  # 2
+podman container ls                                # los "objetos"
+                        </code></pre>
+                    </div>
+                </section>
+            </section>
+
+            <!-- ============================================================ -->
+            <!-- 2. Arquitectura y rootless -->
+            <!-- ============================================================ -->
+            <section>
+                <section class="slide-cover" id="s2">
+                    <h2>2. Arquitectura y rootless</h2>
+                    <p class="section-subtitle">Cómo está hecho Podman por dentro y por qué no necesita root</p>
+                    <nav class="resource-links" aria-label="Navegación">
+                        <a class="resource-link back-link" href="#/agenda"><span>← Ruta de la clase</span></a>
+                    </nav>
+                </section>
+
+                <section>
+                    <h3>Mapa de esta sección</h3>
+                    <div class="split-grid">
+                        <div class="box">
+                            <span class="card-title">Parte A · Arquitectura</span>
+                            <ol class="step-list">
+                                <li>Las piezas de Podman</li>
+                                <li>¿Qué pasa al ejecutar <code>podman container run</code>?</li>
+                                <li>Docker vs. Podman: con y sin daemon</li>
+                                <li>Windows y macOS: <code>podman machine</code></li>
+                                <li>¿Dónde guarda Podman cada cosa?</li>
+                            </ol>
+                        </div>
+                        <div class="box box--answer">
+                            <span class="card-title">Parte B · Rootless</span>
+                            <ol class="step-list">
+                                <li>¿Qué es rootless?</li>
+                                <li>User namespaces: la tabla de traducción</li>
+                                <li>Compruébalo en tu terminal</li>
+                                <li>Rootless vs. rootful (<code>sudo podman</code>)</li>
+                                <li>Límites de rootless y cómo resolverlos</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <p class="muted-note">Idea central: <strong class="accent">Podman no es un servicio que corre aparte; es un programa que tú ejecutas</strong>, y por eso los contenedores heredan tus permisos, no los de root.</p>
+                </section>
+
+                <!-- ---------- Parte A: Arquitectura ---------- -->
+                <section>
+                    <p class="eyebrow">Arquitectura · 1/5</p>
+                    <h3>Las piezas de Podman</h3>
+                    <svg class="diagram" viewBox="0 0 880 350" role="img" aria-label="Capas de Podman. Arriba, tres formas de usarlo: el comando podman, Podman Desktop y la API compatible con Docker. Todas llegan a libpod, el motor. libpod usa cuatro librerías: containers/image para descargar y subir imágenes, containers/storage para las capas en disco, netavark, aardvark-dns y pasta para la red, y Buildah para construir imágenes. Para ejecutar, libpod lanza conmon, que vigila el contenedor, y crun, el runtime OCI que lo crea. Todo se apoya en el kernel Linux: namespaces, cgroups, seccomp, SELinux y overlayfs.">
+                        <defs>
+                            <marker id="arr-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#FFBC7D"/></marker>
+                        </defs>
+                        <text x="10" y="16" fill="#f47a66" font-family="Poppins, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">1 · CÓMO LO USAS</text>
+                        <g font-family="Poppins, sans-serif" text-anchor="middle">
+                            <rect x="20" y="24" width="270" height="40" rx="8" fill="rgba(255,255,255,0.06)" stroke="#b8c4e0" stroke-width="1.5"/>
+                            <text x="155" y="49" fill="#f4f7fb" font-size="14" font-weight="600"><tspan font-family="JetBrains Mono, monospace">podman</tspan> en la terminal</text>
+                            <rect x="305" y="24" width="270" height="40" rx="8" fill="rgba(255,255,255,0.06)" stroke="#b8c4e0" stroke-width="1.5"/>
+                            <text x="440" y="49" fill="#f4f7fb" font-size="14" font-weight="600">Podman Desktop</text>
+                            <rect x="590" y="24" width="270" height="40" rx="8" fill="rgba(255,255,255,0.06)" stroke="#b8c4e0" stroke-width="1.5"/>
+                            <text x="725" y="49" fill="#f4f7fb" font-size="14" font-weight="600">API compatible con Docker</text>
+                        </g>
+                        <line x1="155" y1="66" x2="155" y2="84" stroke="#FFBC7D" stroke-width="2" marker-end="url(#arr-q)"/>
+                        <line x1="440" y1="66" x2="440" y2="84" stroke="#FFBC7D" stroke-width="2" marker-end="url(#arr-q)"/>
+                        <line x1="725" y1="66" x2="725" y2="84" stroke="#FFBC7D" stroke-width="2" marker-end="url(#arr-q)"/>
+                        <rect x="20" y="88" width="840" height="40" rx="8" fill="#21b8d2"/>
+                        <text x="440" y="113" fill="#0d1117" font-family="Poppins, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle"><tspan font-family="JetBrains Mono, monospace">libpod</tspan> · el motor: crea y gestiona contenedores, pods, volúmenes y redes</text>
+                        <text x="10" y="148" fill="#f47a66" font-family="Poppins, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">2 · LIBRERÍAS QUE USA</text>
+                        <g font-family="Poppins, sans-serif" text-anchor="middle">
+                            <rect x="20" y="156" width="201" height="58" rx="8" fill="rgba(0,219,194,0.12)" stroke="#00DBC2" stroke-width="1.5"/>
+                            <text x="120" y="179" fill="#f4f7fb" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">containers/image</text>
+                            <text x="120" y="200" fill="#b8c4e0" font-size="11.5">descarga y sube imágenes</text>
+                            <rect x="233" y="156" width="201" height="58" rx="8" fill="rgba(0,219,194,0.12)" stroke="#00DBC2" stroke-width="1.5"/>
+                            <text x="333" y="179" fill="#f4f7fb" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">containers/storage</text>
+                            <text x="333" y="200" fill="#b8c4e0" font-size="11.5">guarda las capas (overlay)</text>
+                            <rect x="446" y="156" width="201" height="58" rx="8" fill="rgba(0,219,194,0.12)" stroke="#00DBC2" stroke-width="1.5"/>
+                            <text x="546" y="179" fill="#f4f7fb" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600">netavark · pasta</text>
+                            <text x="546" y="200" fill="#b8c4e0" font-size="11.5">redes, DNS y puertos</text>
+                            <rect x="659" y="156" width="201" height="58" rx="8" fill="rgba(0,219,194,0.12)" stroke="#00DBC2" stroke-width="1.5"/>
+                            <text x="759" y="179" fill="#f4f7fb" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">Buildah</text>
+                            <text x="759" y="200" fill="#b8c4e0" font-size="11.5">construye imágenes</text>
+                        </g>
+                        <text x="10" y="234" fill="#f47a66" font-family="Poppins, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">3 · QUIENES EJECUTAN EL CONTENEDOR</text>
+                        <rect x="20" y="242" width="410" height="44" rx="8" fill="rgba(255,188,125,0.14)" stroke="#FFBC7D" stroke-width="1.5"/>
+                        <text x="225" y="269" fill="#f4f7fb" font-family="Poppins, sans-serif" font-size="13.5" font-weight="600" text-anchor="middle"><tspan font-family="JetBrains Mono, monospace" fill="#FFBC7D">conmon</tspan> · vigila: logs y código de salida</text>
+                        <line x1="432" y1="264" x2="446" y2="264" stroke="#FFBC7D" stroke-width="2" marker-end="url(#arr-q)"/>
+                        <rect x="450" y="242" width="410" height="44" rx="8" fill="#00DBC2"/>
+                        <text x="655" y="269" fill="#0d1117" font-family="Poppins, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle"><tspan font-family="JetBrains Mono, monospace">crun</tspan> (runtime OCI) · crea el contenedor y se retira</text>
+                        <rect x="20" y="302" width="840" height="40" rx="8" fill="#334155"/>
+                        <text x="440" y="327" fill="#f4f7fb" font-family="Poppins, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Kernel Linux: namespaces · cgroups · seccomp · SELinux · overlayfs</text>
+                    </svg>
+                    <p class="muted-note">No hay un servicio central: <code>libpod</code> vive <strong>dentro del comando <code>podman</code></strong> que ejecutas. La API compatible con Docker solo se enciende si la pides (<code>podman system service</code>, o automáticamente en <code>podman machine</code>).</p>
+                </section>
+
+                <section>
+                    <p class="eyebrow">Arquitectura · 2/5</p>
+                    <h3>¿Qué pasa en un podman container run?</h3>
+                    <div class="route route--flow">
+                        <div class="route__step"><span class="route__num">01</span><span class="route__title">Resuelve el nombre</span><span class="route__desc">Si es corto, busca el registro en <code>registries.conf</code>.</span></div>
+                        <div class="route__step"><span class="route__num">02</span><span class="route__title">Descarga la imagen</span><span class="route__desc"><code>containers/image</code> baja las capas y verifica las firmas.</span></div>
+                        <div class="route__step"><span class="route__num">03</span><span class="route__title">Prepara el disco</span><span class="route__desc"><code>containers/storage</code> apila las capas con overlay + una capa de escritura.</span></div>
+                        <div class="route__step"><span class="route__num">04</span><span class="route__title">Escribe la receta OCI</span><span class="route__desc"><code>config.json</code>: proceso, variables, montajes, límites.</span></div>
+                        <div class="route__step"><span class="route__num">05</span><span class="route__title">Conecta la red</span><span class="route__desc"><code>pasta</code> (rootless) o <code>netavark</code> (rootful) y publica <code>-p</code>.</span></div>
+                        <div class="route__step"><span class="route__num">06</span><span class="route__title">Lanza conmon</span><span class="route__desc">Se separa de <code>podman</code> para vigilar el contenedor.</span></div>
+                        <div class="route__step"><span class="route__num">07</span><span class="route__title">crun crea el contenedor</span><span class="route__desc">Namespaces, cgroups y seccomp; ejecuta <code>nginx</code> y crun termina.</span></div>
+                        <div class="route__step"><span class="route__num">08</span><span class="route__title">podman termina</span><span class="route__desc">Te devuelve la terminal; <code>conmon</code> sigue guardando logs.</span></div>
+                    </div>
+                    <p class="muted-note">Ejemplo: <code>podman container run -d --name web -p 8080:80 docker.io/library/nginx</code>. Pasos 01–05: <strong class="peach">preparar</strong>; 06–08: <strong class="accent">ejecutar</strong>.</p>
+                </section>
+
+                <section>
+                    <p class="eyebrow">Arquitectura · 3/5</p>
+                    <h3>Docker vs. Podman: con y sin daemon</h3>
                     <svg class="diagram" viewBox="0 0 880 350" role="img" aria-label="Arquitectura. Docker: el cliente docker habla por una API con dockerd, un daemon que corre como root y siempre está encendido; dockerd usa containerd y runc para crear los contenedores. Podman: el comando podman corre como tu usuario y, sin daemon, lanza un proceso conmon por contenedor, que con crun ejecuta el contenedor como proceso hijo tuyo.">
                         <defs>
                             <marker id="arr-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#FFBC7D"/></marker>
@@ -1019,22 +1183,157 @@
                         <text x="215" y="334" fill="#f47a66" font-family="Poppins, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">Si el daemon cae, caen todos los contenedores</text>
                         <text x="665" y="334" fill="#00DBC2" font-family="Poppins, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">Cada contenedor es un proceso tuyo, vigilado por conmon</text>
                     </svg>
-                    <p class="muted-note"><strong class="accent">conmon</strong> es un monitor diminuto (uno por contenedor): guarda los logs y el código de salida. Por eso <code>podman</code> puede terminar y el contenedor sigue vivo, sin un servicio central que lo sostenga. La comparación completa con Docker está en la sección 9.</p>
+                    <p class="muted-note"><strong class="accent">conmon</strong> es un monitor diminuto (uno por contenedor): guarda los logs y el código de salida. Por eso <code>podman</code> puede terminar y el contenedor sigue vivo, sin un servicio central que lo sostenga. La comparación completa con Docker está en la sección 10.</p>
                 </section>
 
                 <section>
-                    <h3>¿Qué es un contenedor?</h3>
-                    <ul class="feature-list">
-                        <li><span class="accent">Una agrupación de procesos aislados.</span> Si ejecutas <code>ps</code> dentro de un contenedor solo ves sus propios procesos.</li>
-                        <li><span class="accent">Una entidad lógica, no una máquina.</span> No emula hardware ni arranca otro sistema operativo; usa el kernel del host con límites (namespaces y cgroups).</li>
-                        <li><span class="accent">Tiene su propio disco.</span> Podman le dice: «de aquí para arriba este sistema de archivos es tuyo, pero no puedes subir más arriba».</li>
-                        <li><span class="accent">Corre nativo solo en Linux.</span> En Windows y macOS, <code>podman machine</code> crea una VM Linux liviana (WSL 2 o Hyper-V en Windows; el hipervisor de Apple en macOS) donde viven los contenedores.</li>
-                    </ul>
+                    <p class="eyebrow">Arquitectura · 4/5</p>
+                    <h3>Windows y macOS: podman machine</h3>
+                    <svg class="diagram" viewBox="0 0 880 270" role="img" aria-label="En Windows y macOS, el comando podman y Podman Desktop son clientes remotos. Se conectan por SSH o socket a una máquina virtual Linux creada con podman machine, donde corre Podman y viven los contenedores. Los puertos publicados se reenvían al sistema anfitrión, así que el navegador abre localhost:8080. El hipervisor es WSL 2 o Hyper-V en Windows y el hipervisor de Apple en macOS.">
+                        <defs>
+                            <marker id="arr-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#FFBC7D"/></marker>
+                        </defs>
+                        <rect x="10" y="14" width="300" height="214" rx="14" fill="rgba(255,255,255,0.03)" stroke="#b8c4e0" stroke-width="1.5"/>
+                        <text x="30" y="42" fill="#b8c4e0" font-family="Poppins, sans-serif" font-size="14" font-weight="700">TU WINDOWS / macOS</text>
+                        <g font-family="Poppins, sans-serif" text-anchor="middle">
+                            <rect x="30" y="60" width="260" height="44" rx="8" fill="#21b8d2"/>
+                            <text x="160" y="87" fill="#0d1117" font-size="13.5" font-weight="700"><tspan font-family="JetBrains Mono, monospace">podman</tspan> (cliente remoto)</text>
+                            <rect x="30" y="114" width="260" height="40" rx="8" fill="rgba(255,255,255,0.06)" stroke="#b8c4e0" stroke-width="1.2"/>
+                            <text x="160" y="139" fill="#f4f7fb" font-size="13.5" font-weight="600">Podman Desktop</text>
+                            <rect x="30" y="168" width="260" height="44" rx="8" fill="rgba(255,255,255,0.06)" stroke="#b8c4e0" stroke-width="1.2"/>
+                            <text x="160" y="190" fill="#f4f7fb" font-size="13.5" font-weight="600">Navegador</text>
+                            <text x="160" y="205" fill="#00DBC2" font-family="JetBrains Mono, monospace" font-size="11.5">localhost:8080</text>
+                        </g>
+                        <rect x="400" y="14" width="470" height="214" rx="14" fill="rgba(24,64,244,0.10)" stroke="#5b7cff" stroke-width="2" stroke-dasharray="8 5"/>
+                        <text x="420" y="42" fill="#8ea4ff" font-family="Poppins, sans-serif" font-size="14" font-weight="700">VM LINUX · podman machine</text>
+                        <g font-family="Poppins, sans-serif" text-anchor="middle">
+                            <rect x="420" y="60" width="430" height="44" rx="8" fill="rgba(0,219,194,0.14)" stroke="#00DBC2" stroke-width="1.5"/>
+                            <text x="635" y="87" fill="#f4f7fb" font-size="13.5" font-weight="600">Podman (servicio con API) + conmon + crun</text>
+                            <rect x="420" y="124" width="135" height="88" rx="8" fill="#00DBC2"/><text x="487" y="172" fill="#0d1117" font-size="13" font-weight="700">contenedor</text>
+                            <rect x="567" y="124" width="135" height="88" rx="8" fill="#00DBC2"/><text x="634" y="172" fill="#0d1117" font-size="13" font-weight="700">contenedor</text>
+                            <rect x="714" y="124" width="136" height="88" rx="8" fill="rgba(255,188,125,0.14)" stroke="#FFBC7D" stroke-width="1.5"/><text x="782" y="164" fill="#f4f7fb" font-size="12.5" font-weight="600">imágenes y</text><text x="782" y="182" fill="#f4f7fb" font-size="12.5" font-weight="600">volúmenes</text>
+                        </g>
+                        <line x1="292" y1="82" x2="416" y2="82" stroke="#FFBC7D" stroke-width="2.5" marker-end="url(#arr-m)"/>
+                        <text x="354" y="74" fill="#FFBC7D" font-family="JetBrains Mono, monospace" font-size="11.5" text-anchor="middle">SSH / socket</text>
+                        <line x1="292" y1="134" x2="416" y2="96" stroke="#FFBC7D" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr-m)"/>
+                        <line x1="292" y1="190" x2="416" y2="168" stroke="#FFBC7D" stroke-width="2.5" marker-end="url(#arr-m)"/>
+                        <text x="354" y="200" fill="#FFBC7D" font-family="Poppins, sans-serif" font-size="11.5" text-anchor="middle">puertos reenviados</text>
+                        <text x="440" y="258" fill="#b8c4e0" font-family="Poppins, sans-serif" font-size="13" text-anchor="middle">Hipervisor: <tspan fill="#f4f7fb" font-weight="600">WSL 2 o Hyper-V</tspan> en Windows · <tspan fill="#f4f7fb" font-weight="600">hipervisor de Apple</tspan> en macOS</text>
+                    </svg>
+                    <p class="muted-note">Los contenedores necesitan un kernel Linux, así que viven en la VM. El comando <code>podman</code> de tu PC solo envía órdenes. Por eso <code>podman machine start</code> es obligatorio tras reiniciar, y opciones locales como <code>-l</code> no existen allí. Dentro de la VM, Podman también es rootless por defecto.</p>
                 </section>
 
                 <section>
-                    <h3>Rootless: tu usuario es el «root»</h3>
-                    <p class="slide-lead">Por defecto Podman corre <strong>sin privilegios</strong>: adentro eres <code>root</code>, afuera sigues siendo tú. Si alguien escapa del contenedor, no es administrador de tu máquina.</p>
+                    <p class="eyebrow">Arquitectura · 5/5</p>
+                    <h3>¿Dónde guarda Podman cada cosa?</h3>
+                    <div class="table-wrap">
+                        <table style="font-size:0.42em">
+                            <thead><tr><th>Qué</th><th>Rootless (tu usuario)</th><th>Rootful (<code>sudo podman</code>)</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>Imágenes y contenedores</strong></td><td><code>~/.local/share/containers/storage</code></td><td><code>/var/lib/containers/storage</code></td></tr>
+                                <tr><td><strong>Volúmenes</strong></td><td><code>~/.local/share/containers/storage/volumes</code></td><td><code>/var/lib/containers/storage/volumes</code></td></tr>
+                                <tr><td><strong>Estado temporal</strong></td><td><code>/run/user/&lt;UID&gt;/containers</code></td><td><code>/run/containers/storage</code></td></tr>
+                                <tr><td><strong>Configuración</strong> (<code>*.conf</code>)</td><td><code>~/.config/containers/</code></td><td><code>/etc/containers/</code></td></tr>
+                                <tr><td><strong>Servicios Quadlet</strong></td><td><code>~/.config/containers/systemd/</code></td><td><code>/etc/containers/systemd/</code></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="term">
+                        <div class="term__bar"><span class="term__dot term__dot--r"></span><span class="term__dot term__dot--y"></span><span class="term__dot term__dot--g"></span><span class="term__title">terminal · compruébalo</span></div>
+                        <pre class="code-sm"><code class="bash" data-trim data-noescape>
+podman info --format '{{.Store.GraphRoot}}'        # dónde están tus imágenes
+podman info --format '{{.Host.Security.Rootless}}' # true = rootless
+podman system df                                   # cuánto ocupa
+                        </code></pre>
+                    </div>
+                    <p class="muted-note">Consecuencia: <strong class="peach">cada usuario tiene sus propias imágenes y contenedores</strong>; lo tuyo no aparece en <code>sudo podman container ls</code>.</p>
+                </section>
+
+                <!-- ---------- Parte B: Rootless ---------- -->
+                <section>
+                    <p class="eyebrow">Rootless · 1/5</p>
+                    <h3>¿Qué es rootless?</h3>
+                    <p class="slide-lead"><strong>Rootless</strong> significa que el motor <strong>y</strong> los contenedores corren como tu usuario normal: en ningún momento se usa la cuenta <code>root</code> del sistema. Es el modo por defecto de Podman.</p>
+                    <svg class="diagram" viewBox="0 0 880 280" role="img" aria-label="Comparación. Rootful, el modo por defecto de Docker: el daemon corre como root; dentro del contenedor el proceso es root, UID 0; si escapa, en el host sigue siendo UID 0, el root real, con control total. Rootless, el modo por defecto de Podman: podman corre como tu usuario; dentro del contenedor el proceso también es root, UID 0; si escapa, en el host es UID 1000, tu usuario, y solo puede tocar tus archivos.">
+                        <defs>
+                            <marker id="arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b8c4e0"/></marker>
+                        </defs>
+                        <text x="215" y="22" fill="#f47a66" font-family="Poppins, sans-serif" font-size="17" font-weight="700" text-anchor="middle">ROOTFUL</text>
+                        <text x="215" y="42" fill="#b8c4e0" font-family="Poppins, sans-serif" font-size="12.5" text-anchor="middle">Docker por defecto · <tspan font-family="JetBrains Mono, monospace">sudo podman</tspan></text>
+                        <text x="665" y="22" fill="#00DBC2" font-family="Poppins, sans-serif" font-size="17" font-weight="700" text-anchor="middle">ROOTLESS</text>
+                        <text x="665" y="42" fill="#b8c4e0" font-family="Poppins, sans-serif" font-size="12.5" text-anchor="middle">Podman por defecto</text>
+                        <line x1="440" y1="10" x2="440" y2="272" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+                        <g font-family="Poppins, sans-serif" text-anchor="middle">
+                            <text x="20" y="76" fill="#b8c4e0" font-size="11" text-anchor="start">MOTOR</text>
+                            <rect x="80" y="58" width="300" height="36" rx="8" fill="rgba(244,122,102,0.18)" stroke="#f47a66" stroke-width="1.5"/>
+                            <text x="230" y="81" fill="#f4f7fb" font-size="13.5" font-weight="600"><tspan font-family="JetBrains Mono, monospace">dockerd</tspan> corre como <tspan fill="#f47a66">root</tspan></text>
+                            <text x="20" y="140" fill="#b8c4e0" font-size="11" text-anchor="start">ADENTRO</text>
+                            <rect x="80" y="116" width="300" height="44" rx="8" fill="#00DBC2"/>
+                            <text x="230" y="143" fill="#0d1117" font-size="13.5" font-weight="700">proceso como root · UID 0</text>
+                            <text x="20" y="232" fill="#b8c4e0" font-size="11" text-anchor="start">AFUERA</text>
+                            <rect x="80" y="206" width="300" height="52" rx="8" fill="#f47a66"/>
+                            <text x="230" y="228" fill="#0d1117" font-size="13.5" font-weight="700">UID 0 = root real del host</text>
+                            <text x="230" y="247" fill="#0d1117" font-size="12" font-weight="500">control total de la máquina ✗</text>
+
+                            <rect x="515" y="58" width="300" height="36" rx="8" fill="rgba(0,219,194,0.14)" stroke="#00DBC2" stroke-width="1.5"/>
+                            <text x="665" y="81" fill="#f4f7fb" font-size="13.5" font-weight="600"><tspan font-family="JetBrains Mono, monospace">podman</tspan> corre como <tspan fill="#00DBC2">tu usuario</tspan></text>
+                            <rect x="515" y="116" width="300" height="44" rx="8" fill="#00DBC2"/>
+                            <text x="665" y="143" fill="#0d1117" font-size="13.5" font-weight="700">proceso como root · UID 0</text>
+                            <rect x="515" y="206" width="300" height="52" rx="8" fill="rgba(0,219,194,0.16)" stroke="#00DBC2" stroke-width="2"/>
+                            <text x="665" y="228" fill="#f4f7fb" font-size="13.5" font-weight="700">UID 1000 = tú</text>
+                            <text x="665" y="247" fill="#00DBC2" font-size="12" font-weight="600">solo puede tocar tus archivos ✓</text>
+                        </g>
+                        <line x1="230" y1="162" x2="230" y2="202" stroke="#b8c4e0" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr-r)"/>
+                        <text x="240" y="187" fill="#b8c4e0" font-family="Poppins, sans-serif" font-size="11.5">si escapa…</text>
+                        <line x1="665" y1="162" x2="665" y2="202" stroke="#b8c4e0" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr-r)"/>
+                        <text x="675" y="187" fill="#b8c4e0" font-family="Poppins, sans-serif" font-size="11.5">si escapa…</text>
+                    </svg>
+                    <p class="muted-note">Adentro ambos parecen iguales: el proceso cree que es <code>root</code> y puede instalar paquetes. La diferencia está <strong>afuera</strong>. Docker también tiene un modo rootless, pero hay que activarlo; además, pertenecer al grupo <code>docker</code> equivale en la práctica a ser root.</p>
+                </section>
+
+                <section>
+                    <p class="eyebrow">Rootless · 2/5</p>
+                    <h3>User namespaces: la tabla de traducción</h3>
+                    <p class="slide-lead">El kernel <strong>traduce</strong> cada usuario de adentro a uno de afuera, con tu UID y un rango prestado de <code>/etc/subuid</code>.</p>
+                    <svg class="diagram" viewBox="0 0 880 250" role="img" aria-label="Traducción de usuarios. Dentro del contenedor, root UID 0 corresponde a tu usuario UID 1000 en el host. El UID 1 corresponde al 100000, el UID 33 (www-data) al 100032 y el UID 65536 al 165535. Los UID del 100000 al 165535 salen del rango prestado en /etc/subuid.">
+                        <defs>
+                            <marker id="arr-u" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#FFBC7D"/></marker>
+                        </defs>
+                        <text x="170" y="22" fill="#00DBC2" font-family="Poppins, sans-serif" font-size="15" font-weight="700" text-anchor="middle">DENTRO DEL CONTENEDOR</text>
+                        <text x="710" y="22" fill="#21b8d2" font-family="Poppins, sans-serif" font-size="15" font-weight="700" text-anchor="middle">EN TU COMPUTADOR</text>
+                        <text x="440" y="22" fill="#FFBC7D" font-family="Poppins, sans-serif" font-size="13" font-weight="600" text-anchor="middle">user namespace</text>
+                        <g font-family="Poppins, sans-serif" font-size="13.5" font-weight="600">
+                            <rect x="40" y="38" width="260" height="38" rx="8" fill="#00DBC2"/>
+                            <text x="56" y="62" fill="#0d1117"><tspan font-family="JetBrains Mono, monospace">UID 0</tspan>  root</text>
+                            <rect x="580" y="38" width="260" height="38" rx="8" fill="#21b8d2"/>
+                            <text x="596" y="62" fill="#0d1117"><tspan font-family="JetBrains Mono, monospace">UID 1000</tspan>  tú (estudiante)</text>
+                            <rect x="40" y="90" width="260" height="38" rx="8" fill="rgba(0,219,194,0.14)" stroke="#00DBC2" stroke-width="1.5"/>
+                            <text x="56" y="114" fill="#f4f7fb"><tspan font-family="JetBrains Mono, monospace">UID 1</tspan>  daemon</text>
+                            <rect x="580" y="90" width="260" height="38" rx="8" fill="rgba(33,184,210,0.14)" stroke="#21b8d2" stroke-width="1.5"/>
+                            <text x="596" y="114" fill="#f4f7fb"><tspan font-family="JetBrains Mono, monospace">UID 100000</tspan>  sin nombre</text>
+                            <rect x="40" y="142" width="260" height="38" rx="8" fill="rgba(0,219,194,0.14)" stroke="#00DBC2" stroke-width="1.5"/>
+                            <text x="56" y="166" fill="#f4f7fb"><tspan font-family="JetBrains Mono, monospace">UID 33</tspan>  www-data (nginx)</text>
+                            <rect x="580" y="142" width="260" height="38" rx="8" fill="rgba(33,184,210,0.14)" stroke="#21b8d2" stroke-width="1.5"/>
+                            <text x="596" y="166" fill="#f4f7fb"><tspan font-family="JetBrains Mono, monospace">UID 100032</tspan>  sin nombre</text>
+                            <rect x="40" y="194" width="260" height="38" rx="8" fill="rgba(0,219,194,0.14)" stroke="#00DBC2" stroke-width="1.5"/>
+                            <text x="56" y="218" fill="#f4f7fb"><tspan font-family="JetBrains Mono, monospace">UID 65536</tspan>  (el último)</text>
+                            <rect x="580" y="194" width="260" height="38" rx="8" fill="rgba(33,184,210,0.14)" stroke="#21b8d2" stroke-width="1.5"/>
+                            <text x="596" y="218" fill="#f4f7fb"><tspan font-family="JetBrains Mono, monospace">UID 165535</tspan>  sin nombre</text>
+                        </g>
+                        <line x1="302" y1="57" x2="576" y2="57" stroke="#FFBC7D" stroke-width="2.5" marker-end="url(#arr-u)"/>
+                        <line x1="302" y1="109" x2="576" y2="109" stroke="#FFBC7D" stroke-width="2" marker-end="url(#arr-u)"/>
+                        <line x1="302" y1="161" x2="576" y2="161" stroke="#FFBC7D" stroke-width="2" marker-end="url(#arr-u)"/>
+                        <line x1="302" y1="213" x2="576" y2="213" stroke="#FFBC7D" stroke-width="2" marker-end="url(#arr-u)"/>
+                        <text x="440" y="50" fill="#FFBC7D" font-family="Poppins, sans-serif" font-size="11.5" text-anchor="middle">tu propio UID</text>
+                        <text x="440" y="102" fill="#FFBC7D" font-family="Poppins, sans-serif" font-size="11.5" text-anchor="middle">rango prestado de /etc/subuid</text>
+                    </svg>
+                    <p class="muted-note">Tu rango: <code>grep $USER /etc/subuid</code> → <code>estudiante:100000:65536</code>, es decir, «a <code>estudiante</code> le presto 65 536 UID desde el 100000». Los programas <code>newuidmap</code>/<code>newgidmap</code> arman la tabla; Podman nunca necesita ser root.</p>
+                </section>
+
+                <section>
+                    <p class="eyebrow">Rootless · 3/5</p>
+                    <h3>Compruébalo en tu terminal</h3>
+                    <p class="slide-lead">Tres comandos para ver la traducción de usuarios con tus propios ojos (en Linux, o dentro de <code>podman machine ssh</code>).</p>
                     <div class="split-grid split-grid--code split-grid--wide-left">
                         <div class="term">
                             <div class="term__bar"><span class="term__dot term__dot--r"></span><span class="term__dot term__dot--y"></span><span class="term__dot term__dot--g"></span><span class="term__title">terminal</span></div>
@@ -1055,50 +1354,63 @@ podman container rm -f rl
                             </code></pre>
                         </div>
                         <div class="box">
-                            <span class="card-title">¿Cómo funciona?</span>
+                            <span class="card-title">Cómo leer la salida</span>
                             <ul>
-                                <li>Un <strong>user namespace</strong> traduce usuarios: root (<code>0</code>) adentro = tu UID (<code>1000</code>) afuera.</li>
-                                <li>Los demás usan un rango prestado de <code>/etc/subuid</code>.</li>
-                                <li>Sin <code>sudo</code> ni grupo <code>docker</code>.</li>
+                                <li><code>root   1000</code>: adentro el proceso es <strong>root</strong>; afuera es <strong>tu UID</strong>.</li>
+                                <li><code>0  1000  1</code>: el UID 0 de adentro = el 1000 de afuera (1 usuario).</li>
+                                <li><code>1  100000  65536</code>: los UID 1… de adentro = 100000… de afuera (el rango prestado).</li>
                             </ul>
-                            <p class="peach">¿Necesitas root? <code>sudo podman …</code> (<em>rootful</em>).</p>
+                            <p class="peach">Con <code>sudo podman</code> verías <code>root   root</code>.</p>
                         </div>
                     </div>
                 </section>
 
                 <section>
-                    <h3>Imagen vs. Contenedor</h3>
-                    <p class="slide-lead">La misma relación que ya conoces de Java entre una <strong>clase</strong> y sus <strong>objetos</strong>.</p>
-                    <div class="split-grid">
-                        <div class="box">
-                            <span class="card-title">Imagen ≈ Clase</span>
-                            <span class="card-desc">Plantilla de <strong>solo lectura</strong> con el sistema de archivos y el comando de arranque. Se descarga una vez.</span>
-                            <p>Ej: <code>docker.io/library/nginx</code>, <code>quay.io/podman/hello</code></p>
-                        </div>
-                        <div class="box box--answer">
-                            <span class="card-title">Contenedor ≈ Objeto (<code>new</code>)</span>
-                            <span class="card-desc">Instancia <strong>en ejecución</strong> de una imagen, con su propio estado. De una imagen salen muchos contenedores.</span>
-                            <p>Ej: <code>proxy</code>, <code>web2</code> (dos nginx distintos)</p>
-                        </div>
+                    <p class="eyebrow">Rootless · 4/5</p>
+                    <h3>Rootless vs. rootful</h3>
+                    <div class="table-wrap">
+                        <table style="font-size:0.42em">
+                            <thead><tr><th>Aspecto</th><th>Rootless · <code>podman</code></th><th>Rootful · <code>sudo podman</code></th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>Quién ejecuta</strong></td><td>Tu usuario</td><td>root</td></tr>
+                                <tr><td><strong>Root del contenedor equivale a</strong></td><td>Tu UID (ej. <code>1000</code>)</td><td>El root real del host</td></tr>
+                                <tr><td><strong>Si un proceso escapa</strong></td><td>Solo toca tus archivos</td><td>Controla toda la máquina</td></tr>
+                                <tr><td><strong>Imágenes y contenedores</strong></td><td>Tuyos, en tu carpeta personal</td><td>Del sistema, en <code>/var/lib/containers</code></td></tr>
+                                <tr><td><strong>Puertos menores a 1024</strong></td><td>No (sin configurar)</td><td>Sí (<code>-p 80:80</code>)</td></tr>
+                                <tr><td><strong>Red</strong></td><td><code>pasta</code>, en espacio de usuario</td><td><code>netavark</code> con bridge e IP reales</td></tr>
+                                <tr><td><strong>Úsalo para</strong></td><td>Desarrollo, clases, servidores compartidos (casi siempre)</td><td>Servicios que necesitan puertos bajos, hardware o el máximo rendimiento de red</td></tr>
+                            </tbody>
+                        </table>
                     </div>
-                    <div class="term">
-                        <div class="term__bar"><span class="term__dot term__dot--r"></span><span class="term__dot term__dot--y"></span><span class="term__dot term__dot--g"></span><span class="term__title">terminal</span></div>
-                        <pre><code class="bash" data-trim data-noescape>
-podman image ls                                    # las "clases"
-podman container run -d --name proxy docker.io/library/nginx  # 1
-podman container run -d --name web2  docker.io/library/nginx  # 2
-podman container ls                                # los "objetos"
-                        </code></pre>
+                    <p class="muted-note">Regla práctica: <strong class="accent">empieza siempre sin <code>sudo</code></strong>. Pasa a rootful solo cuando una limitación concreta te obligue. En <code>podman machine</code>: <code>podman machine set --rootful</code> (con la VM apagada).</p>
+                </section>
+
+                <section>
+                    <p class="eyebrow">Rootless · 5/5</p>
+                    <h3>Límites de rootless y cómo resolverlos</h3>
+                    <div class="table-wrap">
+                        <table style="font-size:0.4em">
+                            <thead><tr><th>Síntoma</th><th>¿Por qué pasa?</th><th>Solución</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>-p 80:80</code> falla: <em>privileged port</em></td><td>Solo root abre puertos &lt; 1024</td><td>Usa uno alto (<code>-p 8080:80</code>) o <code>sysctl net.ipv4.ip_unprivileged_port_start=80</code></td></tr>
+                                <tr><td>Archivos con dueño «raro» en un bind mount</td><td>El UID 33 de adentro es el 100032 afuera</td><td><code>--userns=keep-id</code> o <code>podman unshare chown</code></td></tr>
+                                <tr><td><code>Permission denied</code> en un bind mount (Fedora/RHEL)</td><td>SELinux protege tus carpetas</td><td>Agrega <code>:Z</code>: <code>-v ./src:/app:Z</code></td></tr>
+                                <tr><td>Los contenedores se detienen al cerrar sesión</td><td>systemd limpia los procesos de tu sesión</td><td><code>loginctl enable-linger $USER</code> + Quadlet</td></tr>
+                                <tr><td><code>--memory</code> o <code>--cpus</code> no tienen efecto</td><td>Necesitan cgroups v2 delegados a tu usuario</td><td>Distros modernas ya lo traen; revisa <code>podman info</code></td></tr>
+                                <tr><td><code>sudo podman container ls</code> no muestra tus contenedores</td><td>Cada usuario tiene su propio almacenamiento</td><td>No es un error: usa <code>podman</code> sin <code>sudo</code></td></tr>
+                            </tbody>
+                        </table>
                     </div>
+                    <p class="muted-note">Ninguno de estos límites existe para «molestar»: todos son consecuencia de no tener privilegios de root. Es el precio de la seguridad, y casi siempre se resuelve con una opción.</p>
                 </section>
             </section>
 
             <!-- ============================================================ -->
-            <!-- 2. Primer contenedor -->
+            <!-- 3. Primer contenedor -->
             <!-- ============================================================ -->
             <section>
-                <section class="slide-cover" id="s2">
-                    <h2>2. Nuestro primer contenedor</h2>
+                <section class="slide-cover" id="s3">
+                    <h2>3. Nuestro primer contenedor</h2>
                     <p class="section-subtitle">Instalación, podman machine y comandos básicos</p>
                     <nav class="resource-links" aria-label="Navegación">
                         <a class="resource-link back-link" href="#/agenda"><span>← Ruta de la clase</span></a>
@@ -1315,11 +1627,11 @@ podman container rm implementacion
             </section>
 
             <!-- ============================================================ -->
-            <!-- 3. Linux en Podman -->
+            <!-- 4. Linux en Podman -->
             <!-- ============================================================ -->
             <section>
-                <section class="slide-cover" id="s3">
-                    <h2>3. Correr Linux en Podman</h2>
+                <section class="slide-cover" id="s4">
+                    <h2>4. Correr Linux en Podman</h2>
                     <p class="section-subtitle">Un Ubuntu completo en segundos</p>
                     <nav class="resource-links" aria-label="Navegación">
                         <a class="resource-link back-link" href="#/agenda"><span>← Ruta de la clase</span></a>
@@ -1455,11 +1767,11 @@ kill -9 1880   # ¡sin sudo! en rootless el proceso es TUYO
             </section>
 
             <!-- ============================================================ -->
-            <!-- 4. Puertos y logs -->
+            <!-- 5. Puertos y logs -->
             <!-- ============================================================ -->
             <section>
-                <section class="slide-cover" id="s4">
-                    <h2>4. Exponer un contenedor</h2>
+                <section class="slide-cover" id="s5">
+                    <h2>5. Exponer un contenedor</h2>
                     <p class="section-subtitle">Un servidor web nginx en tu navegador</p>
                     <nav class="resource-links" aria-label="Navegación">
                         <a class="resource-link back-link" href="#/agenda"><span>← Ruta de la clase</span></a>
@@ -1537,11 +1849,11 @@ podman container rm -f proxy  # lo para y lo borra en un solo paso
             </section>
 
             <!-- ============================================================ -->
-            <!-- 5. Datos y redes -->
+            <!-- 6. Datos y redes -->
             <!-- ============================================================ -->
             <section>
-                <section class="slide-cover" id="s5">
-                    <h2>5. Datos y redes</h2>
+                <section class="slide-cover" id="s6">
+                    <h2>6. Datos y redes</h2>
                     <p class="section-subtitle">MariaDB · Volúmenes · phpMyAdmin · Networks</p>
                     <nav class="resource-links" aria-label="Navegación">
                         <a class="resource-link back-link" href="#/agenda"><span>← Ruta de la clase</span></a>
@@ -1702,7 +2014,7 @@ podman container run --name phpmyadmin -d -e PMA_ARBITRARY=1 -p 8080:80 \
                     </ul>
                     <div class="hint-card fragment">
                         <span class="hint-label">¿Por qué?</span>
-                        <p>Cada contenedor está aislado. Para phpMyAdmin, <code>localhost</code> es <strong>él mismo</strong>, y el nombre <code>world-db</code> no significa nada… todavía. Hay dos soluciones en Podman: una <strong class="accent">red</strong> (como en Docker) o un <strong class="accent">pod</strong> (sección 6).</p>
+                        <p>Cada contenedor está aislado. Para phpMyAdmin, <code>localhost</code> es <strong>él mismo</strong>, y el nombre <code>world-db</code> no significa nada… todavía. Hay dos soluciones en Podman: una <strong class="accent">red</strong> (como en Docker) o un <strong class="accent">pod</strong> (sección 7).</p>
                     </div>
                 </section>
 
@@ -1838,24 +2150,14 @@ podman container run --name phpmyadmin -d -e PMA_ARBITRARY=1 -p 8080:80 \
                         </div>
                     </div>
                 </section>
-
-                <section>
-                    <h3>Tarea</h3>
-                    <div class="box box--warm">
-                        <span class="card-title">Practica lo visto hasta aquí</span>
-                        Resuelve con <strong>Podman</strong> el ejercicio propuesto en este gist (volúmenes, redes y bases de datos). Donde diga <code>docker</code>, escribe <code>podman</code> y usa nombres completos de imagen:
-                        <p><a class="inline-ref" href="https://gist.github.com/Klerith/8cfc637868212cfb888333ecaa6080e1" target="_blank" rel="noopener noreferrer">gist.github.com/Klerith/8cfc637868212cfb888333ecaa6080e1</a></p>
-                    </div>
-                    <p class="muted-note">Antes de empezar, limpia tu entorno: <code>podman container rm -af</code> borra todos los contenedores (<code>-a</code> = todos, <code>-f</code> = aunque estén corriendo).</p>
-                </section>
             </section>
 
             <!-- ============================================================ -->
-            <!-- 6. Pods y Kubernetes -->
+            <!-- 7. Pods y Kubernetes -->
             <!-- ============================================================ -->
             <section>
-                <section class="slide-cover" id="s6">
-                    <h2>6. Pods y Kubernetes</h2>
+                <section class="slide-cover" id="s7">
+                    <h2>7. Pods y Kubernetes</h2>
                     <p class="section-subtitle">Lo que le da nombre a Podman</p>
                     <nav class="resource-links" aria-label="Navegación">
                         <a class="resource-link back-link" href="#/agenda"><span>← Ruta de la clase</span></a>
@@ -2022,11 +2324,11 @@ spec:
             </section>
 
             <!-- ============================================================ -->
-            <!-- 7. Compose y servicios -->
+            <!-- 8. Compose y servicios -->
             <!-- ============================================================ -->
             <section>
-                <section class="slide-cover" id="s7">
-                    <h2>7. Compose y servicios</h2>
+                <section class="slide-cover" id="s8">
+                    <h2>8. Compose y servicios</h2>
                     <p class="section-subtitle"><code>podman compose</code> y Quadlet</p>
                     <nav class="resource-links" aria-label="Navegación">
                         <a class="resource-link back-link" href="#/agenda"><span>← Ruta de la clase</span></a>
@@ -2283,11 +2585,11 @@ loginctl enable-linger $USER
             </section>
 
             <!-- ============================================================ -->
-            <!-- 8. Containerfile -->
+            <!-- 9. Containerfile -->
             <!-- ============================================================ -->
             <section>
-                <section class="slide-cover" id="s8">
-                    <h2>8. Containerfile</h2>
+                <section class="slide-cover" id="s9">
+                    <h2>9. Containerfile</h2>
                     <p class="section-subtitle">Construye tus propias imágenes</p>
                     <nav class="resource-links" aria-label="Navegación">
                         <a class="resource-link back-link" href="#/agenda"><span>← Ruta de la clase</span></a>
@@ -2453,11 +2755,11 @@ podman compose up -d --build web
             </section>
 
             <!-- ============================================================ -->
-            <!-- 9. Retos y decisión -->
+            <!-- 10. Retos y decisión -->
             <!-- ============================================================ -->
             <section>
-                <section class="slide-cover" id="s9">
-                    <h2>9. Retos y decisión</h2>
+                <section class="slide-cover" id="s10">
+                    <h2>10. Retos y decisión</h2>
                     <p class="section-subtitle">Errores reales · Docker vs. Podman · qué opción usar</p>
                     <nav class="resource-links" aria-label="Navegación">
                         <a class="resource-link back-link" href="#/agenda"><span>← Ruta de la clase</span></a>
