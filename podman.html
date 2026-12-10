@@ -845,7 +845,7 @@
                     <div class="route__step"><span class="route__num">06</span><span class="route__title">Pods y Kubernetes</span><span class="route__desc">Contenedores que comparten <code>localhost</code> y YAML de Kubernetes.</span></div>
                     <div class="route__step"><span class="route__num">07</span><span class="route__title">Compose y servicios</span><span class="route__desc"><code>podman compose</code> y Quadlet (systemd).</span></div>
                     <div class="route__step"><span class="route__num">08</span><span class="route__title">Containerfile</span><span class="route__desc">Construir tus propias imágenes.</span></div>
-                    <div class="route__step"><span class="route__num">09</span><span class="route__title">Retos y decisión</span><span class="route__desc">Errores típicos y qué opción usar en cada caso.</span></div>
+                    <div class="route__step"><span class="route__num">09</span><span class="route__title">Retos y decisión</span><span class="route__desc">Errores típicos, Docker vs. Podman y qué opción usar.</span></div>
                 </div>
             </section>
 
@@ -999,7 +999,7 @@
                         <text x="215" y="334" fill="#f47a66" font-family="Poppins, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">Si el daemon cae, caen todos los contenedores</text>
                         <text x="665" y="334" fill="#00DBC2" font-family="Poppins, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">Cada contenedor es un proceso tuyo, vigilado por conmon</text>
                     </svg>
-                    <p class="muted-note"><strong class="accent">conmon</strong> es un monitor diminuto (uno por contenedor): guarda los logs y el código de salida. Por eso <code>podman</code> puede terminar y el contenedor sigue vivo, sin un servicio central que lo sostenga.</p>
+                    <p class="muted-note"><strong class="accent">conmon</strong> es un monitor diminuto (uno por contenedor): guarda los logs y el código de salida. Por eso <code>podman</code> puede terminar y el contenedor sigue vivo, sin un servicio central que lo sostenga. La comparación completa con Docker está en la sección 9.</p>
                 </section>
 
                 <section>
@@ -2416,8 +2416,8 @@ podman compose up -d --build web
             <!-- ============================================================ -->
             <section>
                 <section class="slide-cover">
-                    <h2>9. Retos de diagnóstico</h2>
-                    <p class="section-subtitle">Errores reales que vas a encontrar</p>
+                    <h2>9. Retos y decisión</h2>
+                    <p class="section-subtitle">Errores reales · Docker vs. Podman · qué opción usar</p>
                 </section>
 
                 <section>
@@ -2471,6 +2471,69 @@ podman compose up -d --build web
                                 <p>SELinux bloquea la carpeta. Agrega <code>:Z</code> para que Podman la etiquete: <code>-v ./src:/app:Z</code>. Si el problema es el dueño de los archivos, prueba <code>--userns=keep-id</code> (tu UID también adentro).</p>
                             </div>
                         </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>Docker y Podman: en qué se parecen</h3>
+                    <p class="slide-lead">Lo que aprendiste en una herramienta sirve en la otra: las dos siguen los estándares de la <strong>OCI</strong> (<em>Open Container Initiative</em>).</p>
+                    <ul class="feature-list feature-list--grid">
+                        <li><span class="accent">Mismas imágenes.</span> Una imagen construida con Docker corre en Podman y al revés; las dos descargan de Docker Hub, Quay.io o ghcr.io.</li>
+                        <li><span class="accent">Mismos comandos.</span> <code>container run</code>, <code>image build</code>, <code>volume</code>, <code>network</code>, <code>exec</code>, <code>logs</code>… solo cambia la primera palabra.</li>
+                        <li><span class="accent">Mismo archivo de construcción.</span> <code>Dockerfile</code> y <code>Containerfile</code> tienen la misma sintaxis.</li>
+                        <li><span class="accent">Mismo Compose.</span> El <code>docker-compose.yml</code> funciona con <code>docker compose</code> y con <code>podman compose</code>.</li>
+                        <li><span class="accent">Misma base técnica.</span> Ambos usan namespaces y cgroups del kernel Linux, y una VM en Windows y macOS.</li>
+                        <li><span class="accent">Interfaz gráfica.</span> Docker Desktop y Podman Desktop muestran contenedores, imágenes y volúmenes con clics.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>Docker vs. Podman: diferencias</h3>
+                    <div class="table-wrap">
+                        <table style="font-size:0.4em">
+                            <thead><tr><th>Aspecto</th><th>Docker</th><th>Podman</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>Arquitectura</strong></td><td>Daemon <code>dockerd</code> siempre encendido; el cliente le pide todo</td><td>Sin daemon: cada contenedor es un proceso tuyo, vigilado por <code>conmon</code></td></tr>
+                                <tr><td><strong>Privilegios</strong></td><td>El daemon corre como <strong>root</strong> (rootless es opcional)</td><td><strong>Rootless por defecto</strong>; root solo si usas <code>sudo</code></td></tr>
+                                <tr><td><strong>Licencia</strong></td><td>Engine libre; <strong>Docker Desktop</strong> es pago para empresas grandes</td><td>Todo libre, Podman Desktop incluido</td></tr>
+                                <tr><td><strong>Nombres de imagen</strong></td><td>Asume Docker Hub: <code>nginx</code> basta</td><td>Pide el nombre completo: <code>docker.io/library/nginx</code></td></tr>
+                                <tr><td><strong>Pods y Kubernetes</strong></td><td>No tiene pods; usa Compose</td><td><code>podman pod</code> y <code>podman kube generate/play</code></td></tr>
+                                <tr><td><strong>Compose</strong></td><td>Integrado: <code>docker compose</code></td><td><code>podman compose</code> con un proveedor externo</td></tr>
+                                <tr><td><strong>Arrancar con el sistema</strong></td><td><code>--restart always</code>: el daemon los revive</td><td>Quadlet + systemd (cada contenedor es un servicio)</td></tr>
+                                <tr><td><strong>Construcción</strong></td><td>BuildKit (<code>docker buildx</code>)</td><td>Buildah</td></tr>
+                                <tr><td><strong>Ecosistema</strong></td><td>El más grande: tutoriales, CI, Dev Containers, Testcontainers</td><td>Creciente; algunas herramientas necesitan su socket compatible con Docker</td></tr>
+                                <tr><td><strong>Dónde viene</strong></td><td>Docker Desktop (Windows/macOS) o paquetes en Linux</td><td>Preinstalado en Fedora y RHEL; Podman Desktop en Windows/macOS</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>¿Docker o Podman?</h3>
+                    <div class="split-grid">
+                        <div class="box">
+                            <span class="card-title">Usa Docker si…</span>
+                            <ul>
+                                <li>Tu equipo o empresa ya usa Docker y sus guías lo asumen.</li>
+                                <li>Usas herramientas que esperan Docker (Dev Containers, Testcontainers, CI).</li>
+                                <li>Quieres Compose integrado y la experiencia más pulida en Windows o macOS.</li>
+                                <li>Necesitas Swarm o las extensiones de Docker Desktop.</li>
+                            </ul>
+                        </div>
+                        <div class="box box--answer">
+                            <span class="card-title">Usa Podman si…</span>
+                            <ul>
+                                <li>Importa la <strong>seguridad</strong> o no tienes root (servidores compartidos).</li>
+                                <li>Usas <strong>Fedora o RHEL</strong>: viene instalado, con systemd y SELinux.</li>
+                                <li>Te preparas para <strong>Kubernetes</strong>: pods y YAML.</li>
+                                <li>No quieres pagar la licencia de Docker Desktop.</li>
+                                <li>Quieres servicios <strong>sin daemon</strong> (Quadlet).</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="hint-card">
+                        <span class="hint-label">La respuesta corta:</span>
+                        <p>No es para siempre: imágenes y archivos son los mismos, y cambias con <code>alias docker=podman</code>. Aprende los conceptos y usa la herramienta que pida tu proyecto.</p>
                     </div>
                 </section>
 
